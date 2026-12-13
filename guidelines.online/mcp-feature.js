@@ -20,6 +20,8 @@
     "Connect Claude, ChatGPT, Cursor or any other AI to read and write your guidelines, so everything they make stays on brand.";
   var LINK_TEXT = "How to connect MCP";
   var SCENE_URL = "/mcp-scene.svg";
+  var BLUE = "#00afec";
+  var ARRIVAL = (location.search.match(/[?&]arrival=([123])/) || [])[1] || "";
 
   var style = document.createElement("style");
   style.textContent =
@@ -105,6 +107,92 @@
     var lastUser = 0;
     var next = 0;
 
+    // Arrival options to compare (?arrival=1 read, 2 write, 3 glow). Without the parameter the sheet shakes.
+    var NS = "http://www.w3.org/2000/svg";
+    var inner = sheet.firstElementChild;
+    function el(tag, attrs, parent) {
+      var e = document.createElementNS(NS, tag);
+      for (var k in attrs) e.setAttribute(k, attrs[k]);
+      (parent || inner).appendChild(e);
+      return e;
+    }
+    var fx = el("g", { "pointer-events": "none" });
+    var tiles = Array.prototype.filter.call(inner.querySelectorAll("path"), function (p) {
+      return /^#(dcdee7|cceffc|66cff4|00afec)$/i.test(p.getAttribute("fill") || "");
+    });
+    var arrivalAnims = [];
+    function clearArrival() { arrivalAnims.forEach(function (a) { a.cancel(); }); arrivalAnims = []; }
+    var arrivals = {
+      // 1. Read: the tiles light up blue one after another, top to bottom, like a scan.
+      "1": function (delay) {
+        clearArrival();
+        var order = tiles.map(function (t) { var b = t.getBBox(); return { t: t, y: b.y + b.height / 2 }; })
+          .sort(function (a, b) { return a.y - b.y; });
+        order.forEach(function (o, i) {
+          if (!o.c) o.c = el("path", { d: o.t.getAttribute("d"), fill: BLUE, opacity: 0 }, fx);
+          arrivalAnims.push(o.c.animate([
+            { opacity: 0 }, { opacity: 0.55, offset: 0.3 }, { opacity: 0 }
+          ], { duration: 520, delay: delay + i * 90, easing: "ease-out", fill: "backwards" }));
+        });
+      },
+      // 2. Write: the type tile is cleared and two blue lines are written across it, left to right.
+      "2": function (delay) {
+        clearArrival();
+        var aa = tiles[tiles.length - 1];
+        if (!arrivals.w) {
+          var b = aa.getBBox();
+          var cx = b.x + b.width / 2, cy = b.y + b.height / 2;
+          var u = [69.1 / 79.4, -39.1 / 79.4], v = [36.2 / 42.9, 23 / 42.9];
+          var cover = el("path", { d: aa.getAttribute("d"), fill: "#e8f7fd", opacity: 0 }, fx);
+          var lines = [-7, 7].map(function (s, i) {
+            var half = i ? 22 : 30;
+            var x0 = cx + v[0] * s - u[0] * half, y0 = cy + v[1] * s - u[1] * half;
+            var x1 = cx + v[0] * s + u[0] * half, y1 = cy + v[1] * s + u[1] * half;
+            var l = el("line", { x1: x0, y1: y0, x2: x1, y2: y1, stroke: BLUE, "stroke-width": 5, "stroke-linecap": "round", opacity: 0 }, fx);
+            var len = Math.sqrt((x1 - x0) * (x1 - x0) + (y1 - y0) * (y1 - y0));
+            l.setAttribute("stroke-dasharray", len + " " + len);
+            l.setAttribute("stroke-dashoffset", len);
+            return { l: l, len: len };
+          });
+          arrivals.w = { cover: cover, lines: lines };
+        }
+        var w = arrivals.w, total = 1500;
+        arrivalAnims.push(w.cover.animate([
+          { opacity: 0 }, { opacity: 1, offset: 0.1 }, { opacity: 1, offset: 0.8 }, { opacity: 0 }
+        ], { duration: total, delay: delay, fill: "backwards" }));
+        w.lines.forEach(function (o, i) {
+          var a = 0.12 + i * 0.22;
+          arrivalAnims.push(o.l.animate([
+            { opacity: 1, strokeDashoffset: o.len },
+            { opacity: 1, strokeDashoffset: o.len, offset: a },
+            { opacity: 1, strokeDashoffset: 0, offset: a + 0.22, easing: "ease-out" },
+            { opacity: 1, strokeDashoffset: 0, offset: 0.8 },
+            { opacity: 0, strokeDashoffset: 0 }
+          ], { duration: total, delay: delay, fill: "backwards" }));
+        });
+      },
+      // 3. Glow: the sheet's edge pulses blue and a small tick appears in its corner.
+      "3": function (delay) {
+        clearArrival();
+        if (!arrivals.g) {
+          var face = Array.prototype.find.call(inner.querySelectorAll("path"), function (p) { return p.getAttribute("fill") === "#ffffff"; });
+          var glow = el("path", { d: face.getAttribute("d"), fill: "none", stroke: BLUE, "stroke-width": 5, "stroke-linejoin": "round", opacity: 0, style: "filter:drop-shadow(0 0 4px " + BLUE + ")" }, fx);
+          var tick = el("g", { opacity: 0 }, fx);
+          el("circle", { cx: 1278, cy: 398, r: 11, fill: BLUE }, tick);
+          el("path", { d: "M1272.5 398.5l4 4 7.5-8", fill: "none", stroke: "#fff", "stroke-width": 3, "stroke-linecap": "round", "stroke-linejoin": "round" }, tick);
+          arrivals.g = { glow: glow, tick: tick };
+        }
+        var g = arrivals.g;
+        arrivalAnims.push(g.glow.animate([
+          { opacity: 0 }, { opacity: 0.9, offset: 0.2 }, { opacity: 0.35, offset: 0.45 }, { opacity: 0.8, offset: 0.65 }, { opacity: 0 }
+        ], { duration: 1100, delay: delay, fill: "backwards" }));
+        arrivalAnims.push(g.tick.animate([
+          { opacity: 0, transform: "translateY(6px)" }, { opacity: 1, transform: "translateY(0)", offset: 0.2 },
+          { opacity: 1, transform: "translateY(0)", offset: 0.75 }, { opacity: 0, transform: "translateY(-4px)" }
+        ], { duration: 1200, delay: delay + 150, easing: "ease-out", fill: "backwards" }));
+      }
+    };
+
     function play(btn, byUser) {
       if (byUser) lastUser = Date.now();
       var id = btn.id.replace("mcp-btn-", "");
@@ -179,6 +267,7 @@
       var n = Math.sqrt(dx * dx + dy * dy) || 1;
       var ux = -dx / n, uy = -dy / n;
       function at(d, r) { return "translate(" + (ux * d) + "px," + (uy * d) + "px) rotate(" + r + "deg)"; }
+      if (ARRIVAL && arrivals[ARRIVAL]) { arrivals[ARRIVAL](arrive); return; }
       if (sheetAnim) sheetAnim.cancel();
       sheetAnim = sheet.animate([
         { transform: at(0, 0) },
