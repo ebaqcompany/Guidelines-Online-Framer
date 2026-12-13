@@ -225,21 +225,17 @@
     io.observe(slot);
   }
 
+  // The footer's Support link (the support email is already in the terms) becomes MCP Docs.
+  // Framer hydration renders the footer again with Support, so this runs on every change.
   function addFooterLink() {
-    if (document.getElementById(FOOTER_ID)) return;
-    var support = Array.prototype.find.call(document.querySelectorAll("a"), function (a) {
-      return a.textContent.trim() === "Support" && a.getAttribute("href").indexOf("mailto:") === 0;
+    Array.prototype.forEach.call(document.querySelectorAll('a[href^="mailto:"]'), function (a) {
+      if (a.textContent.trim() !== "Support") return;
+      a.textContent = "MCP Docs";
+      a.setAttribute("href", DOCS_URL);
+      a.setAttribute("target", "_blank");
+      a.setAttribute("rel", "noopener");
+      a.id = FOOTER_ID;
     });
-    if (!support) return;
-    var box = support.closest('[data-framer-component-type="RichTextContainer"]') || support.parentNode;
-    var copy = box.cloneNode(true);
-    copy.id = FOOTER_ID;
-    var a = copy.querySelector("a");
-    a.textContent = "MCP Docs";
-    a.setAttribute("href", DOCS_URL);
-    a.setAttribute("target", "_blank");
-    a.setAttribute("rel", "noopener");
-    box.parentNode.insertBefore(copy, box.nextSibling);
   }
 
   function run() {
