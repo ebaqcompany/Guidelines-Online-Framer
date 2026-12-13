@@ -11,9 +11,9 @@
 <line class="mcp-trail" id="mcp-trail-claude" x1="500" y1="575" x2="500" y2="340" stroke="#00afec" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="235 255" stroke-dashoffset="235" data-len="235"/>
 </g>
 <g id="mcp-dots">
-<g class="mcp-dot" id="mcp-dot-chatgpt" data-x="296.48" data-y="222.5" data-tx="500" data-ty="340" data-stop="0.506"><circle cx="296.48" cy="222.5" r="5" fill="#00afec"/></g>
-<g class="mcp-dot" id="mcp-dot-cursor" data-x="703.52" data-y="222.5" data-tx="500" data-ty="340" data-stop="0.372"><circle cx="703.52" cy="222.5" r="5" fill="#00afec"/></g>
-<g class="mcp-dot" id="mcp-dot-claude" data-x="500" data-y="575" data-tx="500" data-ty="340" data-stop="0.544"><circle cx="500" cy="575" r="5" fill="#00afec"/></g>
+<g class="mcp-dot" id="mcp-dot-chatgpt" data-x="296.48" data-y="222.5" data-tx="500" data-ty="340" data-stop="0.64"><circle cx="296.48" cy="222.5" r="5" fill="#00afec"/></g>
+<g class="mcp-dot" id="mcp-dot-cursor" data-x="703.52" data-y="222.5" data-tx="500" data-ty="340" data-stop="0.506"><circle cx="703.52" cy="222.5" r="5" fill="#00afec"/></g>
+<g class="mcp-dot" id="mcp-dot-claude" data-x="500" data-y="575" data-tx="500" data-ty="340" data-stop="0.678"><circle cx="500" cy="575" r="5" fill="#00afec"/></g>
 </g>
 <g class="mcp-btn" id="mcp-btn-chatgpt" data-bx="296.48" data-by="222.5" data-h="22">
 <path d="M374 221.61 L375.26 222.42 L376.36 223.32 L377.27 224.27 L378 225.28 L378.52 226.33 L378.84 227.41 L378.95 228.5 L378.84 229.59 L378.52 230.67 L378 231.72 L377.27 232.73 L376.36 233.68 L375.26 234.58 L374 235.39 L313.42 270.37 L312.01 271.1 L310.46 271.73 L308.81 272.26 L307.06 272.68 L305.24 272.98 L303.37 273.16 L301.48 273.22 L299.59 273.16 L297.73 272.98 L295.91 272.68 L294.16 272.26 L292.51 271.73 L290.96 271.1 L289.55 270.37 L228.97 235.39 L227.7 234.58 L226.61 233.68 L225.69 232.73 L224.97 231.72 L224.45 230.67 L224.13 229.59 L224.02 228.5 L224.13 227.41 L224.45 226.33 L224.97 225.28 L225.69 224.27 L226.61 223.32 L227.7 222.42 L228.97 221.61 L289.55 186.63 L290.96 185.9 L292.51 185.27 L294.16 184.74 L295.91 184.32 L297.73 184.02 L299.59 183.84 L301.48 183.78 L303.37 183.84 L305.24 184.02 L307.06 184.32 L308.81 184.74 L310.46 185.27 L312.01 185.9 L313.42 186.63Z" fill="#000" fill-opacity=".07"/>

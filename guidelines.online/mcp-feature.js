@@ -5,7 +5,7 @@
 // The left side of the row (data-rive-slot="mcp") shows /mcp-scene.svg inline: the guidelines
 // sheet wired to ChatGPT, Cursor and Claude buttons. Hovering a button (or tapping it on touch)
 // presses it down and flashes it black, like the button in the "Share it with anyone" card, then a
-// blue dot runs along its line to the sheet, the sheet gives a small shake, and the dot comes back.
+// blue dot runs along its line and slides under the sheet, the sheet gives a small shake, and the dot comes back.
 // While nobody is hovering, the buttons take turns on their own every few seconds so the card is
 // not static on phones. Motion runs on the Web Animations API (no runtime). Visitors who ask for
 // reduced motion get the colour flash and the blue line only.
