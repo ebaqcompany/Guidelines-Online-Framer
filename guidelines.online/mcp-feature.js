@@ -76,7 +76,7 @@
   function mountScene(slot) {
     if (slot.getAttribute("data-mcp-mounted")) return;
     slot.setAttribute("data-mcp-mounted", "1");
-    scene = scene || fetch(SCENE_URL).then(function (r) {
+    scene = scene || fetch(SCENE_URL, { cache: "no-cache" }).then(function (r) {
       if (!r.ok) throw new Error(r.status);
       return r.text();
     });
