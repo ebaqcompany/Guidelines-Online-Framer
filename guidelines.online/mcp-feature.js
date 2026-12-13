@@ -30,7 +30,7 @@
     "#" + ROW_ID + " .mcp-link a{color:rgb(0,175,236);text-decoration:none}" +
     "#" + ROW_ID + " .mcp-link a:hover{text-decoration:underline}" +
     // Tablet: cards 1 and 3 let the paragraph run the full width; match cards 2 and 4 (559px).
-    "@media (min-width:810px) and (max-width:1399.98px){.framer-1vt4jcc,.framer-id16rc{flex:0 1 auto!important;width:100%!important;max-width:559px!important}}";
+    "@media (min-width:810px) and (max-width:1399.98px){.framer-1vt4jcc,.framer-id16rc{flex:0 1 auto!important;width:100%!important;max-width:559px!important;margin-left:auto!important;margin-right:auto!important}}";
   document.head.appendChild(style);
 
   function addRow() {
