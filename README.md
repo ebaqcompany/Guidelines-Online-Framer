@@ -33,6 +33,8 @@ A folder needs an `index.html` to get a clean URL (`/privacy`); other pages keep
 
 - Home page text: edit both `guidelines.online/index.html` (first paint) and
   `shared-lib.*.mjs` (what React renders after load). They must match.
-- New MCP feature row: copy and the placeholder for its Rive animation are in
-  `guidelines.online/mcp-feature.js`. The placeholder is the element with
-  `data-rive-slot="mcp"`.
+- New MCP feature row: copy and the Rive embed are in `guidelines.online/mcp-feature.js`.
+  The animation is `guidelines.online/mcp-card.riv` (Rive file "MCP Card", artboard
+  "MCP Card", state machine "State Machine 1"; hovering an icon spins it and sends a dot).
+  It plays in the element with `data-rive-slot="mcp"` using the Rive web runtime
+  (`@rive-app/canvas` 2.59.0, MIT) self-hosted in `guidelines.online/rive/`.
