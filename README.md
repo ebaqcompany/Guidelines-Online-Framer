@@ -33,6 +33,9 @@ A folder needs an `index.html` to get a clean URL (`/privacy`); other pages keep
 
 - Home page text: edit both `guidelines.online/index.html` (first paint) and
   `shared-lib.*.mjs` (what React renders after load). They must match.
-- New MCP feature row: copy is in `guidelines.online/mcp-feature.js`. Its art is
-  `guidelines.online/mcp-scene.svg`, an animated SVG (SMIL, no runtime) shown in the element
-  with `data-rive-slot="mcp"`.
+- New MCP feature row: copy and the art loader are in `guidelines.online/mcp-feature.js`.
+  The art is `guidelines.online/mcp-scene.svg`, inlined into the element with
+  `data-rive-slot="mcp"`. It animates with CSS only: the bubbles float, and hovering
+  Claude, ChatGPT or Cursor spins it and sends a dot to the sheet and back. It replaced a
+  Rive version (`mcp-card.riv`, in git history) because free-plan Rive exports show a splash
+  screen; swap back once the Rive plan is upgraded.
