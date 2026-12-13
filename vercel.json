@@ -1,6 +1,23 @@
 {
   "rewrites": [
-    { "source": "/", "destination": "/guidelines.online/" },
-    { "source": "/(.*)", "destination": "/guidelines.online/$1" }
+    {
+      "source": "/",
+      "destination": "/guidelines.online/"
+    },
+    {
+      "source": "/(.*)",
+      "destination": "/guidelines.online/$1"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/(mcp-scene.svg|mcp-feature.js)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-cache"
+        }
+      ]
+    }
   ]
 }
