@@ -33,9 +33,13 @@ A folder needs an `index.html` to get a clean URL (`/privacy`); other pages keep
 
 - Home page text: edit both `guidelines.online/index.html` (first paint) and
   `shared-lib.*.mjs` (what React renders after load). They must match.
-- New MCP feature row: copy and the art loader are in `guidelines.online/mcp-feature.js`.
-  The art is `guidelines.online/mcp-scene.svg`, inlined into the element with
-  `data-rive-slot="mcp"`. It animates with CSS only: the bubbles float, and hovering
-  Claude, ChatGPT or Cursor spins it and sends a dot to the sheet and back. It replaced a
-  Rive version (`mcp-card.riv`, in git history) because free-plan Rive exports show a splash
-  screen; swap back once the Rive plan is upgraded.
+- New MCP feature row: copy, the art loader and the button animation are in
+  `guidelines.online/mcp-feature.js`. The art is `guidelines.online/mcp-scene.svg` (static
+  drawing: sheet in the middle, ChatGPT, Cursor and Claude buttons around it), inlined into the
+  element with `data-rive-slot="mcp"`. Hovering a button (tapping on touch) presses it and
+  flashes it black, sends a blue dot to the sheet, shakes the sheet and brings the dot back; the
+  buttons also take turns on their own while nobody hovers. Motion uses the Web Animations API.
+  It replaced a Rive version (`mcp-card.riv`, in git history) because free-plan Rive exports
+  show a splash screen.
+- Tablet (810 to 1399 px): `mcp-feature.js` also caps the paragraph in feature cards 1 and 3 at
+  559 px so all four cards wrap the same way.
