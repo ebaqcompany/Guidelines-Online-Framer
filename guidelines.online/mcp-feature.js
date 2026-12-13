@@ -15,10 +15,9 @@
   var DOCS_URL = "https://guidelines.online/mcp/docs";
   var ROW_ID = "mcp-feature";
   var FOOTER_ID = "mcp-footer-link";
-  var HEADLINE = "Build and pull with MCP";
+  var HEADLINE = "Connect through MCP";
   var BODY =
-    "Connect Claude, ChatGPT, Cursor or any MCP app to read and write your guidelines. " +
-    "Pull your brand into anything you make with AI, or push new work back to your guide.";
+    "Connect Claude, ChatGPT, Cursor or any other AI to read and write your guidelines, so everything they make stays on brand.";
   var LINK_TEXT = "How to connect MCP";
   var SCENE_URL = "/mcp-scene.svg";
 
