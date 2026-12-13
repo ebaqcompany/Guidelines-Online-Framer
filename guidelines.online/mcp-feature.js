@@ -92,6 +92,7 @@
 
   // ---- Button interaction -------------------------------------------------------------------
   var BLACK = "#1e1e1e";
+  var BLUE = "#00afec";
   var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)");
 
   function wireScene(svg) {
@@ -101,9 +102,35 @@
     var buttons = Array.prototype.slice.call(svg.querySelectorAll(".mcp-btn"));
     if (!sheet || !buttons.length || !sheet.animate) return;
     var running = {};
-    var sheetAnim = null;
     var lastUser = 0;
     var next = 0;
+
+    // When the dot reaches the sheet, the tiles light up blue one after another, top to bottom, like a scan.
+    var NS = "http://www.w3.org/2000/svg";
+    var inner = sheet.firstElementChild;
+    var fx = document.createElementNS(NS, "g");
+    fx.setAttribute("pointer-events", "none");
+    inner.appendChild(fx);
+    var scan = Array.prototype.filter.call(inner.querySelectorAll("path"), function (p) {
+      return /^#(dcdee7|cceffc|66cff4|00afec)$/i.test(p.getAttribute("fill") || "");
+    }).map(function (t) {
+      var b = t.getBBox();
+      var c = document.createElementNS(NS, "path");
+      c.setAttribute("d", t.getAttribute("d"));
+      c.setAttribute("fill", BLUE);
+      c.setAttribute("opacity", "0");
+      fx.appendChild(c);
+      return { c: c, y: b.y + b.height / 2 };
+    }).sort(function (a, b) { return a.y - b.y; });
+    var readAnims = [];
+    function readSheet(delay) {
+      readAnims.forEach(function (a) { a.cancel(); });
+      readAnims = scan.map(function (o, i) {
+        return o.c.animate([
+          { opacity: 0 }, { opacity: 0.55, offset: 0.3 }, { opacity: 0 }
+        ], { duration: 520, delay: delay + i * 90, easing: "ease-out", fill: "backwards" });
+      });
+    }
 
     function play(btn, byUser) {
       if (byUser) lastUser = Date.now();
@@ -116,7 +143,6 @@
       var top = btn.querySelector(".mcp-top");
       var inks = btn.querySelectorAll(".mcp-logo-ink");
       var dot = svg.querySelector("#mcp-dot-" + id);
-      var trail = svg.querySelector("#mcp-trail-" + id);
 
       // 1. Press: the button sinks and flashes black, then springs back.
       var flash = [
@@ -145,19 +171,12 @@
         ], { duration: 620 }));
       }
 
-      // 2. The dot runs to the sheet, holds while the sheet shakes, and comes back.
-      var len = +trail.getAttribute("data-len");
+      // 2. A small flat dot runs along the line, hides under the sheet, the sheet reads, and the dot comes back.
       var stop = +dot.getAttribute("data-stop");
       var dx = (+dot.getAttribute("data-tx") - +dot.getAttribute("data-x")) * stop;
       var dy = (+dot.getAttribute("data-ty") - +dot.getAttribute("data-y")) * stop;
       var start = 200, travel = 1500;
-      if (reduce) {
-        anims.push(trail.animate([
-          { opacity: 0, strokeDashoffset: 0 }, { opacity: 1, strokeDashoffset: 0, offset: 0.2 },
-          { opacity: 1, strokeDashoffset: 0, offset: 0.7 }, { opacity: 0, strokeDashoffset: 0 }
-        ], { duration: 1400, delay: start, fill: "backwards" }));
-        return;
-      }
+      if (reduce) { readSheet(start); return; }
       var out = "cubic-bezier(.55,0,.35,1)", back = "cubic-bezier(.5,0,.4,1)";
       anims.push(dot.animate([
         { transform: "translate(0px,0px)", opacity: 1, easing: out },
@@ -166,28 +185,9 @@
         { transform: "translate(0px,0px)", opacity: 1, offset: 0.93 },
         { transform: "translate(0px,0px)", opacity: 0 }
       ], { duration: travel, delay: start, fill: "both" }));
-      anims.push(trail.animate([
-        { strokeDashoffset: len, opacity: 1, easing: out },
-        { strokeDashoffset: len - len * stop, opacity: 1, offset: 0.34 },
-        { strokeDashoffset: len - len * stop, opacity: 1, offset: 0.52, easing: back },
-        { strokeDashoffset: len, opacity: 1, offset: 0.93 },
-        { strokeDashoffset: len, opacity: 0 }
-      ], { duration: travel, delay: start, fill: "both" }));
 
-      // 3. The sheet gets tugged toward the button and wobbles back into place.
-      var arrive = start + travel * 0.34;
-      var n = Math.sqrt(dx * dx + dy * dy) || 1;
-      var ux = -dx / n, uy = -dy / n;
-      function at(d, r) { return "translate(" + (ux * d) + "px," + (uy * d) + "px) rotate(" + r + "deg)"; }
-      if (sheetAnim) sheetAnim.cancel();
-      sheetAnim = sheet.animate([
-        { transform: at(0, 0) },
-        { transform: at(9, -1.6), offset: 0.18 },
-        { transform: at(-6, 1.3), offset: 0.38 },
-        { transform: at(4, -0.8), offset: 0.58 },
-        { transform: at(-1.5, 0.3), offset: 0.78 },
-        { transform: at(0, 0) }
-      ], { duration: 520, delay: arrive, easing: "ease-out" });
+      // 3. The sheet lights up as it is read.
+      readSheet(start + travel * 0.34);
     }
 
     buttons.forEach(function (btn) {
