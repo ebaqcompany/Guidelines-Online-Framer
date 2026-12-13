@@ -2,7 +2,9 @@
 // The landing page is a static export of a Framer site, so the page markup lives in the
 // Framer bundle. Instead of editing that bundle, this script clones the "Customize your
 // assets" row after the page has loaded and fills it with the MCP copy.
-// The left side of the row is an empty slot (data-rive-slot="mcp") for the Rive animation.
+// The left side of the row (data-rive-slot="mcp") shows the animated isometric scene in
+// /mcp-scene.svg: the guideline sheet sends dots out to Claude, Cursor and ChatGPT and gets
+// dots back (read and write). The SVG animates itself with SMIL, so no runtime is needed.
 (function () {
   var DOCS_URL = "https://guidelines.online/mcp/docs";
   var ROW_ID = "mcp-feature";
@@ -15,9 +17,8 @@
 
   var style = document.createElement("style");
   style.textContent =
-    "#" + ROW_ID + " .mcp-slot{display:flex;align-items:center;justify-content:center;" +
-    "background:#f1f1f1;border:1px dashed rgba(30,30,30,.2);border-radius:20px;box-sizing:border-box}" +
-    "#" + ROW_ID + " .mcp-slot span{font-family:Geist,Inter,sans-serif;font-size:14px;color:rgba(30,30,30,.45)}" +
+    "#" + ROW_ID + " .mcp-slot{display:flex;align-items:center;justify-content:center;box-sizing:border-box}" +
+    "#" + ROW_ID + " .mcp-slot img{display:block;width:100%;height:100%;object-fit:contain}" +
     "#" + ROW_ID + " .mcp-link{display:block;margin-top:12px}" +
     "#" + ROW_ID + " .mcp-link a{color:rgb(0,175,236);text-decoration:none}" +
     "#" + ROW_ID + " .mcp-link a:hover{text-decoration:underline}";
@@ -37,7 +38,9 @@
     var text = row.children[1];
     if (!slot || !text) return;
 
-    slot.innerHTML = '<span>MCP animation coming soon</span>';
+    slot.innerHTML =
+      '<img src="/mcp-scene.svg" width="580" height="440" loading="lazy" decoding="async" ' +
+      'alt="Your brand guideline sheet connected to Claude, Cursor and ChatGPT">';
     slot.classList.add("mcp-slot");
     slot.setAttribute("data-rive-slot", "mcp");
 
