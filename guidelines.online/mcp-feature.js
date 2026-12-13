@@ -171,23 +171,22 @@
         ], { duration: 620 }));
       }
 
-      // 2. A small flat dot runs along the line, hides under the sheet, the sheet reads, and the dot comes back.
+      // 2. A small flat dot runs slowly along the line, slips just under the sheet and comes straight back.
       var stop = +dot.getAttribute("data-stop");
       var dx = (+dot.getAttribute("data-tx") - +dot.getAttribute("data-x")) * stop;
       var dy = (+dot.getAttribute("data-ty") - +dot.getAttribute("data-y")) * stop;
-      var start = 200, travel = 1500;
+      var start = 200, travel = 1800;
       if (reduce) { readSheet(start); return; }
-      var out = "cubic-bezier(.55,0,.35,1)", back = "cubic-bezier(.5,0,.4,1)";
+      var out = "cubic-bezier(.45,0,.55,1)", back = "cubic-bezier(.45,0,.55,1)";
       anims.push(dot.animate([
         { transform: "translate(0px,0px)", opacity: 1, easing: out },
-        { transform: "translate(" + dx + "px," + dy + "px)", opacity: 1, offset: 0.34 },
-        { transform: "translate(" + dx + "px," + dy + "px)", opacity: 1, offset: 0.52, easing: back },
-        { transform: "translate(0px,0px)", opacity: 1, offset: 0.93 },
+        { transform: "translate(" + dx + "px," + dy + "px)", opacity: 1, offset: 0.44, easing: back },
+        { transform: "translate(0px,0px)", opacity: 1, offset: 0.92 },
         { transform: "translate(0px,0px)", opacity: 0 }
       ], { duration: travel, delay: start, fill: "both" }));
 
       // 3. The sheet lights up as it is read.
-      readSheet(start + travel * 0.34);
+      readSheet(start + travel * 0.36);
     }
 
     buttons.forEach(function (btn) {
