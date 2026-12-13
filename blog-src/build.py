@@ -122,6 +122,8 @@ def fmt_date(d):
 POST_CSS = open(os.path.join(HERE, "post_styles.html"), encoding="utf-8").read()
 EXTRA_CSS = """
     <style>
+        .navbar-logo { flex-shrink: 0; }
+        .navbar-logo img { width: 200px; height: 51px; flex-shrink: 0; }
         .post-cover { margin: 0 0 40px; border-radius: 16px; overflow: hidden; border: 1px solid #e6e6e6; }
         .post-cover img { display: block; width: 100%; height: auto; }
         .post-byline { color: rgba(30, 30, 30, 0.6); font-size: 0.95rem; margin-top: 16px; }
