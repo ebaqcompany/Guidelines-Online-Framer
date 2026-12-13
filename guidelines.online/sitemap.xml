@@ -24,70 +24,92 @@
     <!-- Blog -->
     <url>
         <loc>https://www.guidelines.online/blog/</loc>
-        <lastmod>2026-01-27</lastmod>
+        <lastmod>2026-12-13</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.9</priority>
     </url>
     <url>
         <loc>https://www.guidelines.online/blog/brand-guidelines</loc>
-        <lastmod>2026-01-27</lastmod>
+        <lastmod>2026-12-13</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.9</priority>
+    </url>
+    <url>
+        <loc>https://www.guidelines.online/blog/what-are-brand-guidelines</loc>
+        <lastmod>2026-12-13</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
     </url>
     <url>
-        <loc>https://www.guidelines.online/blog/branding-glossary</loc>
-        <lastmod>2026-01-27</lastmod>
+        <loc>https://www.guidelines.online/blog/how-to-create-brand-guidelines</loc>
+        <lastmod>2026-12-13</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+    <url>
+        <loc>https://www.guidelines.online/blog/brand-guidelines-template</loc>
+        <lastmod>2026-12-13</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+    <url>
+        <loc>https://www.guidelines.online/blog/brand-guidelines-examples</loc>
+        <lastmod>2026-12-13</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+    <url>
+        <loc>https://www.guidelines.online/blog/brand-identity-guidelines</loc>
+        <lastmod>2026-12-13</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+    <url>
+        <loc>https://www.guidelines.online/blog/brand-style-guide</loc>
+        <lastmod>2026-12-13</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+    <url>
+        <loc>https://www.guidelines.online/blog/brand-kit</loc>
+        <lastmod>2026-12-13</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+    <url>
+        <loc>https://www.guidelines.online/blog/brand-book</loc>
+        <lastmod>2026-12-13</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+    <url>
+        <loc>https://www.guidelines.online/blog/brand-assets</loc>
+        <lastmod>2026-12-13</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+    <url>
+        <loc>https://www.guidelines.online/blog/brand-consistency</loc>
+        <lastmod>2026-12-13</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
     </url>
     <url>
         <loc>https://www.guidelines.online/blog/style-guide-generator</loc>
-        <lastmod>2026-01-28</lastmod>
+        <lastmod>2026-12-13</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
     </url>
     <url>
         <loc>https://www.guidelines.online/blog/brand-guide-creator</loc>
-        <lastmod>2026-01-28</lastmod>
+        <lastmod>2026-12-13</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
     </url>
-
-    <!-- Showcase Pages -->
     <url>
-        <loc>https://www.guidelines.online/ae</loc>
-        <lastmod>2026-01-27</lastmod>
+        <loc>https://www.guidelines.online/blog/branding-glossary</loc>
+        <lastmod>2026-12-13</lastmod>
         <changefreq>monthly</changefreq>
-        <priority>0.5</priority>
-    </url>
-    <url>
-        <loc>https://www.guidelines.online/wingnut</loc>
-        <lastmod>2026-01-27</lastmod>
-        <changefreq>monthly</changefreq>
-        <priority>0.5</priority>
-    </url>
-    <url>
-        <loc>https://www.guidelines.online/foxberman</loc>
-        <lastmod>2026-01-27</lastmod>
-        <changefreq>monthly</changefreq>
-        <priority>0.5</priority>
-    </url>
-    <url>
-        <loc>https://www.guidelines.online/brevidee</loc>
-        <lastmod>2026-01-27</lastmod>
-        <changefreq>monthly</changefreq>
-        <priority>0.5</priority>
-    </url>
-    <url>
-        <loc>https://www.guidelines.online/medihuanna</loc>
-        <lastmod>2026-01-27</lastmod>
-        <changefreq>monthly</changefreq>
-        <priority>0.5</priority>
-    </url>
-    <url>
-        <loc>https://www.guidelines.online/ventur</loc>
-        <lastmod>2026-01-27</lastmod>
-        <changefreq>monthly</changefreq>
-        <priority>0.5</priority>
+        <priority>0.8</priority>
     </url>
 </urlset>
