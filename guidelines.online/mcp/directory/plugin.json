@@ -1,0 +1,19 @@
+{
+  "name": "guidelines-online",
+  "version": "1.0.1",
+  "description": "Read brand guides, choose logos, and check colors. With write access, create, publish, edit, rename, move, or permanently delete live guides.",
+  "author": {
+    "name": "Ebaq Design LLC",
+    "email": "ebaqcompany@gmail.com",
+    "url": "https://www.guidelines.online"
+  },
+  "homepage": "https://www.guidelines.online/mcp/docs",
+  "keywords": [
+    "brand guidelines",
+    "brand identity",
+    "logos",
+    "colors",
+    "typography",
+    "design"
+  ]
+}
