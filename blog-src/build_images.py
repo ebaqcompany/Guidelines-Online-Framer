@@ -96,9 +96,9 @@ def cover(slug):
     y0 = (H - block) / 2 + 20
     tspans = "".join(f'<text x="72" y="{y0 + i * lh + size * 0.8:.0f}" font-family="Inter" font-size="{size}" font-weight="600" fill="{INK}" letter-spacing="-1.5">{esc(l)}</text>' for i, l in enumerate(lines))
     svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}">
-<rect width="{W}" height="{H}" fill="#F1F1F1"/>
+<rect width="{W}" height="{H}" fill="#FFFFFF"/>
 <circle cx="1120" cy="-40" r="260" fill="#E3F6FD"/>
-<rect x="72" y="{y0 - 56:.0f}" width="{len(cat) * 10.5 + 32:.0f}" height="34" rx="17" fill="#FFFFFF" stroke="#E2E2E2"/>
+<rect x="72" y="{y0 - 56:.0f}" width="{len(cat) * 10.5 + 32:.0f}" height="34" rx="17" fill="#F6F6F6" stroke="#E2E2E2"/>
 <circle cx="90" cy="{y0 - 39:.0f}" r="5" fill="{BLUE}"/>
 <text x="102" y="{y0 - 33:.0f}" font-family="Inter" font-size="16" font-weight="600" fill="{INK}">{esc(cat)}</text>
 {tspans}
@@ -119,7 +119,7 @@ def cover(slug):
     ImageDraw.Draw(mask).rounded_rectangle((0, 0, card.width - 1, card.height - 1), 22, fill=255)
     x = W - card.width - 64; y = (H - card.height) // 2
     shadow = Image.new("L", (W, H), 0)
-    ImageDraw.Draw(shadow).rounded_rectangle((x, y + 10, x + card.width, y + card.height + 10), 22, fill=60)
+    ImageDraw.Draw(shadow).rounded_rectangle((x, y + 10, x + card.width, y + card.height + 10), 22, fill=45)
     shadow = shadow.filter(ImageFilter.GaussianBlur(18))
     base = Image.composite(Image.new("RGB", (W, H), (190, 190, 190)), base, shadow)
     base.paste(card, (x, y), mask)
