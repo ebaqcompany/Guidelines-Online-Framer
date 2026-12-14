@@ -150,6 +150,7 @@
             <p>Cursor shows "Needs login" next to the server: click it to sign in with Google in your browser.</p>
             <p>Claude Code: run <code>claude mcp add --transport http guidelines-online https://guidelines.online/mcp</code>, then type /mcp to sign in. VS Code, Windsurf and other apps: add https://guidelines.online/mcp as a remote HTTP MCP server; sign-in opens in your browser.</p>
             <h2 id="what-it-can-do">What it can do</h2>
+            <p>The connector reads your guides, and it can also create, edit, rename, move and delete them. Every change is published to your live guide page right away, and deleting a guide cannot be undone. It only works on guides in your own account. It does not send emails or messages, make payments or change who can access your account or your guides.</p>
             <ul class="tool-list">
                 <li><code>list_brand_guides</code><span>Lists the guides in your account.</span></li>
                 <li><code>get_brand_guidelines</code><span>Reads a whole guide as DESIGN.md, the same file as the guide&#x27;s .md export.</span></li>
@@ -165,7 +166,7 @@
                 <li><code>change_guide_link</code><span>Moves a guide to a new free link. The old link stops working. <span class="tool-tag">Changes your guide</span></span></li>
                 <li><code>delete_brand_guide</code><span>Deletes a guide and its public page. Cannot be undone. <span class="tool-tag">Changes your guide</span></span></li>
             </ul>
-            <p>On the sign-in page you can allow reading only. Logos and applications are uploaded in the <a href="https://app.guidelines.online/">editor</a>.</p>
+            <p>On the sign-in page you can allow reading only, and then the tools marked "Changes your guide" make no changes. Logos and applications are uploaded in the <a href="https://app.guidelines.online/">editor</a>.</p>
             <h2 id="public-guides">Public guides without signing in</h2>
             <p>Every published guide is also a read-only MCP server that anyone can add, at its own address followed by /mcp, such as https://guidelines.online/yourbrand/mcp.</p>
             <h2 id="support">Support</h2>
