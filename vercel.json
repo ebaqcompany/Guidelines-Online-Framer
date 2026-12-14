@@ -5,6 +5,10 @@
       "destination": "/guidelines.online/"
     },
     {
+      "source": "/blog/:slug([a-z0-9-]+)",
+      "destination": "/guidelines.online/blog/:slug.html"
+    },
+    {
       "source": "/(.*)",
       "destination": "/guidelines.online/$1"
     }
@@ -18,6 +22,18 @@
           "value": "no-cache"
         }
       ]
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/blog/index.html",
+      "destination": "/blog/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/:slug([a-z0-9-]+).html",
+      "destination": "/blog/:slug",
+      "permanent": true
     }
   ]
 }

@@ -1,0 +1,343 @@
+    <style>
+        /* Geist font - matching landing page */
+        @font-face {
+            font-family: 'Geist';
+            font-style: normal;
+            font-weight: 400;
+            font-display: swap;
+            src: url(/fonts.gstatic.com/s/geist/v4/gyByhwUxId8gMEwcGFU.woff2) format('woff2');
+        }
+        @font-face {
+            font-family: 'Geist';
+            font-style: normal;
+            font-weight: 500;
+            font-display: swap;
+            src: url(/fonts.gstatic.com/s/geist/v4/gyByhwUxId8gMEwcGFU.woff2) format('woff2');
+        }
+        @font-face {
+            font-family: 'Geist';
+            font-style: normal;
+            font-weight: 700;
+            font-display: swap;
+            src: url(/fonts.gstatic.com/s/geist/v4/gyByhwUxId8gMEwcGFU.woff2) format('woff2');
+        }
+    </style>
+
+    <style>
+        /* Reset - matching Framer */
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html, body {
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        body {
+            font-family: 'Geist', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background-color: rgb(241, 241, 241);
+            color: rgb(30, 30, 30);
+            line-height: 1.5;
+            min-height: 100vh;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        /* Navbar Container - matching Framer's floating pill navbar */
+        .navbar-wrapper {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 1000;
+            width: auto;
+        }
+
+        .navbar {
+            background: white;
+            border: 1px solid rgb(230, 230, 230);
+            border-radius: 99px;
+            padding: 12px 12px 12px 24px;
+            display: flex;
+            align-items: center;
+            gap: 40px;
+        }
+
+        .navbar-logo {
+            display: flex;
+            align-items: center;
+        }
+
+        .navbar-logo img {
+            height: 51px;
+            width: auto;
+        }
+
+        .navbar-links {
+            display: flex;
+            align-items: center;
+            gap: 40px;
+        }
+
+        .navbar-links a {
+            font-size: 20px;
+            color: rgb(30, 30, 30);
+            transition: opacity 0.2s;
+            font-weight: 400;
+        }
+
+        .navbar-links a:hover {
+            opacity: 0.7;
+        }
+
+        .navbar-cta {
+            background: rgb(0, 175, 236);
+            color: white;
+            padding: 15px 30px;
+            border-radius: 99px;
+            font-size: 22px;
+            font-weight: 400;
+            line-height: 30px;
+            transition: opacity 0.2s;
+            white-space: nowrap;
+        }
+
+        .navbar-cta:hover {
+            opacity: 0.9;
+        }
+
+        /* Page wrapper to account for fixed navbar */
+        .page-content {
+            padding-top: 100px;
+        }
+
+        /* Hero Section - matching landing page card style */
+        .hero {
+            background: white;
+            border: 1px solid rgb(230, 230, 230);
+            border-radius: 20px;
+            margin: 40px;
+            padding: 80px 40px;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-family: 'Geist', sans-serif;
+            font-size: 80px;
+            font-weight: 400;
+            letter-spacing: -0.05em;
+            line-height: 0.9;
+            margin-bottom: 24px;
+        }
+
+        .hero p {
+            font-size: 24px;
+            color: rgb(30, 30, 30);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Main Content */
+        .main {
+            padding: 0 40px 80px;
+        }
+
+        /* Blog Grid */
+        .blog-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(400px, 1fr));
+            gap: 32px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .blog-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid rgb(230, 230, 230);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .blog-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .blog-card-image {
+            aspect-ratio: 16/9;
+            overflow: hidden;
+            background: linear-gradient(135deg, rgb(0, 175, 236) 0%, rgb(0, 140, 200) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .blog-card-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .blog-card-image .placeholder-icon {
+            width: 80px;
+            height: 80px;
+            opacity: 0.5;
+        }
+
+        .blog-card-content {
+            padding: 32px;
+        }
+
+        .blog-card-meta {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 16px;
+            font-size: 14px;
+            color: rgba(30, 30, 30, 0.6);
+        }
+
+        .blog-card-category {
+            background: rgba(0, 175, 236, 0.1);
+            color: rgb(0, 175, 236);
+            padding: 4px 12px;
+            border-radius: 99px;
+            font-size: 12px;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .blog-card h2 {
+            font-size: 28px;
+            font-weight: 500;
+            letter-spacing: -0.02em;
+            line-height: 1.3;
+            margin-bottom: 12px;
+        }
+
+        .blog-card p {
+            color: rgba(30, 30, 30, 0.7);
+            font-size: 18px;
+            line-height: 1.6;
+        }
+
+        .blog-card-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            margin-top: 20px;
+            font-weight: 500;
+            color: rgb(0, 175, 236);
+            font-size: 18px;
+        }
+
+        .blog-card-link svg {
+            width: 18px;
+            height: 18px;
+            transition: transform 0.2s;
+        }
+
+        .blog-card:hover .blog-card-link svg {
+            transform: translateX(4px);
+        }
+
+        /* Footer - matching landing page exactly */
+        .footer {
+            padding: 60px 40px 40px;
+            text-align: center;
+        }
+
+        .footer-logo {
+            display: inline-block;
+            margin-bottom: 32px;
+        }
+
+        .footer-logo img {
+            height: 80px;
+            width: auto;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 32px;
+            margin-bottom: 20px;
+        }
+
+        .footer-links a {
+            color: rgb(30, 30, 30);
+            font-size: 16px;
+            transition: opacity 0.2s;
+        }
+
+        .footer-links a:hover {
+            opacity: 0.7;
+        }
+
+        .footer-copyright {
+            color: rgba(30, 30, 30, 0.5);
+            font-size: 14px;
+        }
+
+        /* Responsive */
+        @media (max-width: 1100px) {
+            .navbar-wrapper {
+                width: calc(100% - 40px);
+                left: 20px;
+                transform: none;
+            }
+
+            .navbar {
+                width: 100%;
+                justify-content: space-between;
+            }
+        }
+
+        @media (max-width: 900px) {
+            .navbar-links {
+                display: none;
+            }
+
+            .navbar {
+                padding: 12px 12px 12px 20px;
+            }
+
+            .hero {
+                margin: 20px;
+                padding: 60px 20px;
+            }
+
+            .hero h1 {
+                font-size: 48px;
+            }
+
+            .hero p {
+                font-size: 18px;
+            }
+
+            .main {
+                padding: 0 20px 60px;
+            }
+
+            .blog-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer {
+                padding: 40px 20px;
+            }
+        }
+    </style>
