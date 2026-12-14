@@ -26,8 +26,9 @@
         img { max-width: 100%; height: auto; }
         .navbar-wrapper { position: fixed; top: 20px; left: 50%; transform: translateX(-50%); z-index: 1000; width: auto; }
         .navbar { background: white; border: 1px solid rgb(230, 230, 230); border-radius: 99px; padding: 12px 12px 12px 24px; display: flex; align-items: center; gap: 40px; }
-        .navbar-logo { display: flex; align-items: center; }
-        .navbar-logo img { height: 51px; width: auto; }
+        .navbar-logo { display: grid; place-items: center; flex: 0 0 44px; width: 44px; height: 44px; border-radius: 10px; }
+        .navbar-logo img { display: block; width: 34px; height: 34px; max-width: none; object-fit: contain; }
+        .navbar-logo:focus-visible { outline: 2px solid #008cc8; outline-offset: 3px; }
         .navbar-links { display: flex; align-items: center; gap: 40px; }
         .navbar-links a { font-size: 20px; color: rgb(30, 30, 30); transition: opacity 0.2s; font-weight: 400; }
         .navbar-links a:hover { opacity: 0.7; text-decoration: none; }
@@ -85,7 +86,7 @@
 <body>
     <div class="navbar-wrapper">
         <nav class="navbar">
-            <a href="/" class="navbar-logo"><img src="/framerusercontent.com/images/CLSoe4YF8B6FgXmFjLcXJPxNSf0.svg" alt="Guidelines.online"></a>
+            <a href="/" class="navbar-logo" aria-label="Guidelines Online home"><img src="/framerusercontent.com/images/INI000emkqVqonNDvwgcop2Bpo8.png" width="34" height="34" alt=""></a>
             <div class="navbar-links">
                 <a href="/#about">About</a>
                 <a href="/blog/">Blog</a>
