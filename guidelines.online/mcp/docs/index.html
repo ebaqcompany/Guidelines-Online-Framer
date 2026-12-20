@@ -133,7 +133,7 @@
 
         <header class="article-header">
             <h1 class="article-title">Connect your brand guidelines to your AI tools</h1>
-            <p class="article-excerpt">Connect guidelines.online to your AI app. It reads your logos, colors, typography and brand strategy before it designs or writes anything, and it can update your guides for you. Changes are published to your live guide right away.</p>
+            <p class="article-excerpt">Connect guidelines.online to your AI app. It reads your logos, colors, typography and brand strategy before it designs or writes anything, and it can update your guides for you. Preview a new brand import before publishing, or edit an existing guide live.</p>
             <div class="copy-field">
                 <code id="server-url">https://guidelines.online/mcp</code>
                 <button type="button" class="copy-button" data-copy="https://guidelines.online/mcp">Copy</button>
@@ -223,9 +223,20 @@ openclaw mcp doctor guidelines-online --probe</code></pre>
             <p>To check the connection without changing anything, ask: &ldquo;List the Guidelines Online brand guides I can access. Do not change anything.&rdquo;</p>
             </div>
             <h2 id="what-it-can-do">What it can do</h2>
-            <p>The connector has 19 tools. It reads your guides, and it can also create, edit, rename, move and delete them, and upload, recolor and delete their logos. Every change is published to your live guide page right away. It only works on guides in your own account. It does not send emails or messages, make payments or change who can access your account or your guides.</p>
-            <h3 id="tools-read">Reads only (7)</h3>
-            <p>These look things up and never change anything.</p>
+            <p>The connector has 23 tools. It can read your guides, preview an import, create and edit guides, and manage logos, application images and typography. The import preview does not save or publish anything. Edits to a live guide appear right away. It only works on guides in your own account. It does not send emails or messages, make payments or change who can access your account or your guides.</p>
+            <h3 id="import-a-brand">Import a brand without a ZIP or computer control</h3>
+            <ol>
+                <li><strong>Start with the actual logo vectors.</strong> Use a true SVG you made in chat or code, an attached vector file, or an SVG exported from the actual logo layer through Figma or another connected design tool. Outline live type and strokes, flatten masks into filled paths, and remove the background. Match the visible size and canvas bounds across versions of the same lockup. A screenshot, PNG, JPEG or AI-generated raster image isn’t a vector even when wrapped in an SVG. Ask for the original vector if you can’t access it.</li>
+                <li><strong>Review the import first.</strong> Ask the agent to run <code>preview_guide_import</code> and show the logo versions, palette and background colorways. Background colors belong on the guide’s preview cards, not in the transparent logo file. The tool returns structured results and an in-chat PNG swatch preview where the client supports displaying tool images. If no image appears, ask for the colorways and any warnings in text.</li>
+                <li><strong>Confirm before publishing.</strong> Check the name, link, colors and logo versions, then tell the agent to publish with <code>publish_guide_import</code>. It creates a new public guide and never overwrites an existing one. Add approved PNG, JPEG or WebP mockups to Applications, and upload custom webfonts only if you’ve confirmed the license allows public web embedding on your guide.</li>
+            </ol>
+            <p id="import-prompt">Start with the real SVG logo layers, not the presentation frames. Check that each logo is transparent and that matching colorways have the same visible size. Preview my palette and logo colorways in Guidelines Online. Show me any issues and wait for my approval before publishing.</p>
+            <div class="setup-actions">
+                <button type="button" class="copy-button" data-copy-target="import-prompt" data-copy-label="Copy import prompt">Copy import prompt</button>
+            </div>
+            <p>After normal OAuth sign-in, this workflow doesn’t need computer-use permissions. Your MCP client needs write access to publish or upload, and a separate design connection only if it must retrieve source SVGs for you.</p>
+            <h3 id="tools-read">Read and preview (8)</h3>
+            <p>These read or validate without saving, publishing or changing anything.</p>
             <ul class="tool-list">
                 <li><code>list_brand_guides</code><span>Lists the guides in your account, with each guide&#x27;s link and public page.</span></li>
                 <li><code>get_brand_guidelines</code><span>Reads a whole guide as DESIGN.md, the same file as the guide&#x27;s .md export.</span></li>
@@ -234,10 +245,12 @@ openclaw mcp doctor guidelines-online --probe</code></pre>
                 <li><code>get_logo_section</code><span>Shows a guide&#x27;s logo section: each logo, its color versions and how they are shown, with suggestions for what is missing.</span></li>
                 <li><code>check_colors</code><span>Checks colors against the brand palette (CIEDE2000).</span></li>
                 <li><code>check_guide_link</code><span>Checks whether a link is free for a new guide, with free alternatives if it is taken.</span></li>
+                <li><code>preview_guide_import</code><span>Validates transparent SVGs, compares artwork bounds across each lockup, and previews the palette and colorways. Returns a structured review and, when available, a PNG swatch preview. Saves nothing.</span></li>
             </ul>
-            <h3 id="tools-change">Changes your guide (9)</h3>
-            <p>These write to your guide, and the new version replaces the old one on your live page right away.</p>
+            <h3 id="tools-change">Changes your guide (12)</h3>
+            <p>These publish a new guide or apply changes immediately to an existing live guide.</p>
             <ul class="tool-list">
+                <li><code>publish_guide_import</code><span>Publishes a new guide from the reviewed import after explicit confirmation. Never overwrites an existing guide. <span class="tool-tag">Changes your guide</span></span></li>
                 <li><code>create_brand_guide</code><span>Creates and publishes a new guide with a company name and a free link. <span class="tool-tag">Changes your guide</span></span></li>
                 <li><code>update_brand_colors</code><span>Replaces a guide&#x27;s color palette. Colors left out are removed. <span class="tool-tag">Changes your guide</span></span></li>
                 <li><code>update_typography</code><span>Sets a guide&#x27;s typefaces. Typefaces left out are removed. <span class="tool-tag">Changes your guide</span></span></li>
@@ -245,6 +258,8 @@ openclaw mcp doctor guidelines-online --probe</code></pre>
                 <li><code>rename_brand_guide</code><span>Changes a guide&#x27;s company name. The link stays the same. <span class="tool-tag">Changes your guide</span></span></li>
                 <li><code>change_guide_link</code><span>Moves a guide to a new free link. The old link stops working. <span class="tool-tag">Changes your guide</span></span></li>
                 <li><code>upload_logo</code><span>Uploads a vector logo (SVG, or EPS, AI or PDF converted to SVG), or replaces the file already there. PNG and JPEG are refused. <span class="tool-tag">Changes your guide</span></span></li>
+                <li><code>upload_application_image</code><span>Uploads an approved PNG, JPEG or WebP mockup to the guide’s Applications section, not its Logos section. <span class="tool-tag">Changes your guide</span></span></li>
+                <li><code>upload_licensed_webfont</code><span>Uploads a WOFF2 font after you explicitly confirm that its license permits public web embedding on this guide. <span class="tool-tag">Changes your guide</span></span></li>
                 <li><code>create_logo_colorway</code><span>Makes a color version of the logo, such as white, black or the logo on a brand color. <span class="tool-tag">Changes your guide</span></span></li>
                 <li><code>update_logo_display</code><span>Changes how logos are shown: names, order, backgrounds, size, spacing and which versions appear. <span class="tool-tag">Changes your guide</span></span></li>
             </ul>
@@ -255,7 +270,7 @@ openclaw mcp doctor guidelines-online --probe</code></pre>
                 <li><code>delete_logo_colorway</code><span>Deletes a color version from every logo in a guide. <span class="tool-tag tool-tag-delete">Deletes</span></span></li>
                 <li><code>delete_brand_guide</code><span>Deletes a guide and its public page. Cannot be undone. <span class="tool-tag tool-tag-delete">Deletes</span></span></li>
             </ul>
-            <p>On the sign-in page you can allow reading only, and then the tools that change or delete make no changes. Applications are uploaded in the <a href="https://app.guidelines.online/">editor</a>.</p>
+            <p>On the sign-in page you can allow reading only, and then the tools that change or delete make no changes. You can also manage application images and typography in the <a href="https://app.guidelines.online/">editor</a>.</p>
             <h2 id="public-guides">Public guides without signing in</h2>
             <p>Every published guide is also a read-only MCP server that anyone can add, at its own address followed by /mcp, such as https://guidelines.online/yourbrand/mcp.</p>
             <h2 id="support">Support</h2>
@@ -282,7 +297,9 @@ openclaw mcp doctor guidelines-online --probe</code></pre>
             var reset;
             button.addEventListener('click', async function () {
                 var target = document.getElementById(button.getAttribute('data-copy-target') || '');
-                var value = target
+                var value = target && target.id !== 'app-setup'
+                    ? target.innerText.trim()
+                    : target
                     ? 'Help me connect Guidelines Online to the MCP client I am using. If you cannot tell which client it is, ask me. Use the relevant section below. Do not overwrite existing settings, ask me to paste credentials, or enable write access without my approval.\n\nServer: https://guidelines.online/mcp\nTransport: Streamable HTTP\nAuthentication: OAuth\n\n' + target.innerText.trim()
                     : button.getAttribute('data-copy');
                 clearTimeout(reset);
