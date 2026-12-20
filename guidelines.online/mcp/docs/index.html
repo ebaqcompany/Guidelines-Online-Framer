@@ -136,6 +136,13 @@
             <p>Add Guidelines Online directly from the Claude Directory. Click Connect in Claude, then sign in to Guidelines Online and choose what to allow.</p>
             <p><a class="connector-install" href="https://claude.ai/directory/guidelines-online">Add to Claude <span aria-hidden="true">↗</span></a></p>
             <p>Then ask, for example, "Using my guidelines.online brand guide, write a launch post in our tone of voice."</p>
+            <h2 id="claude-code">Claude Code plugin</h2>
+            <p>The plugin adds the guidelines.online connection and the on-brand skill. Before Claude Code designs or writes anything, the skill reads your guide, uses your exact colors, fonts, logos and tone of voice, and checks the colors before it hands the work over. Run this in Claude Code:</p>
+            <div class="copy-field">
+                <code>/plugin install guidelines-online --marketplace ebaqcompany/guidelines-online-plugin</code>
+                <button type="button" class="copy-button" data-copy="/plugin install guidelines-online --marketplace ebaqcompany/guidelines-online-plugin">Copy</button>
+            </div>
+            <p style="margin-top: 20px;">Then type /mcp to sign in. The plugin files are on <a href="https://github.com/ebaqcompany/guidelines-online-plugin">GitHub</a>.</p>
             <h2 id="chatgpt">ChatGPT</h2>
             <ol>
             <li>Turn on developer mode in Settings, Apps, Advanced settings.</li>
@@ -152,7 +159,7 @@
   }
 }</code></pre>
             <p>Cursor shows "Needs login" next to the server: click it to sign in with Google in your browser.</p>
-            <p>Claude Code: run <code>claude mcp add --transport http guidelines-online https://guidelines.online/mcp</code>, then type /mcp to sign in. VS Code, Windsurf and other apps: add https://guidelines.online/mcp as a remote HTTP MCP server; sign-in opens in your browser.</p>
+            <p>Claude Code without the plugin: run <code>claude mcp add --transport http guidelines-online https://guidelines.online/mcp</code>, then type /mcp to sign in. VS Code, Windsurf and other apps: add https://guidelines.online/mcp as a remote HTTP MCP server; sign-in opens in your browser.</p>
             <h2 id="what-it-can-do">What it can do</h2>
             <p>The connector has 19 tools. It reads your guides, and it can also create, edit, rename, move and delete them, and upload, recolor and delete their logos. Every change is published to your live guide page right away. It only works on guides in your own account. It does not send emails or messages, make payments or change who can access your account or your guides.</p>
             <h3 id="tools-read">Reads only (7)</h3>
