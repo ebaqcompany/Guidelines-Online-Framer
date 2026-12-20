@@ -254,6 +254,8 @@ def build_post(p, posts):
     <link rel="preload" as="image" href="/blog/images/{slug}-cover.webp" fetchpriority="high">
 {ld_html}
 {POST_CSS}{EXTRA_CSS}
+    <link rel="stylesheet" href="/js/analytics-consent.css">
+    <script defer src="/js/analytics-consent.js" data-public-page="/blog/{slug}"></script>
 </head>
 <body>
 {NAV}
@@ -353,6 +355,8 @@ def build_index(order, posts):
     <link rel="canonical" href="{BASE}/blog/">
     <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 {css}
+    <link rel="stylesheet" href="/js/analytics-consent.css">
+    <script defer src="/js/analytics-consent.js" data-public-page="/blog/"></script>
     <style>.blog-card a {{ color: inherit; display: block; }} .blog-card a:hover {{ text-decoration: none; }} .blog-card-image {{ background: #fff; border-bottom: 1px solid #e6e6e6; }} @media (max-width: 900px) {{ .blog-grid {{ grid-template-columns: 1fr; }} }}</style>
 </head>
 <body>

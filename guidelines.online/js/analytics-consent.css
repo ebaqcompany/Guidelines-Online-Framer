@@ -1,0 +1,10 @@
+.go-analytics-footer { display:flex; justify-content:center; padding:0 16px 24px; background:#f1f1f1; }
+button.go-analytics-preferences { appearance:none; color:#424242; background:transparent; border:0; font:500 14px/1.5 system-ui,sans-serif; text-decoration:underline; text-underline-offset:3px; padding:4px 0; cursor:pointer; }
+#go-analytics-choice[hidden] { display:none !important; }
+#go-analytics-choice { box-sizing:border-box; position:fixed; inset:auto 16px 16px auto; width:min(370px,calc(100% - 32px)); z-index:10000; border:1px solid #dedede; border-radius:16px; padding:16px; background:#fff; color:#1e1e1e; box-shadow:0 5px 28px #0002; font:14px/1.5 system-ui,sans-serif; }
+#go-analytics-choice p { margin:0 0 12px; }
+#go-analytics-choice a { color:#005a78; text-decoration:underline; }
+#go-analytics-choice div { display:flex; justify-content:flex-end; flex-wrap:wrap; gap:8px; }
+#go-analytics-choice button { appearance:none; cursor:pointer; color:#1e1e1e; background:#fff; border:1px solid #1e1e1e; padding:7px 11px; border-radius:8px; font:600 13px/1.4 system-ui,sans-serif; }
+#go-analytics-choice button[data-go-choice="yes"] { background:#1e1e1e; color:#fff; }
+#go-analytics-choice button:focus-visible, button.go-analytics-preferences:focus-visible { outline:2px solid #00769e; outline-offset:3px; }
