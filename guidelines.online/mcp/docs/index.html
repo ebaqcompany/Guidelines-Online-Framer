@@ -100,7 +100,7 @@
         .article-content [id] { scroll-margin-top: 110px; }
         .article-content pre { overflow-x: auto; }
         .connector-heading { display: flex; align-items: center; gap: 12px; }
-        .connector-heading svg { display: block; flex: 0 0 auto; }
+        .connector-heading svg, .connector-heading img { display: block; flex: 0 0 auto; }
         .connector-install { display: inline-flex; align-items: center; gap: 9px; padding: 9px 18px; min-height: 44px; border-radius: 999px; background: #1e1e1e; color: #fff; font-size: .95rem; font-weight: 500; line-height: 1.25; }
         .connector-install:hover { background: #393939; text-decoration: none; }
         .connector-install:focus-visible { outline: 3px solid #007dab; outline-offset: 3px; }
@@ -160,14 +160,14 @@
                 <button type="button" class="copy-button" data-copy="/plugin install guidelines-online --marketplace ebaqcompany/guidelines-online-plugin">Copy</button>
             </div>
             <p style="margin-top: 20px;">Then type /mcp to sign in. The plugin files are on <a href="https://github.com/ebaqcompany/guidelines-online-plugin">GitHub</a>.</p>
-            <h2 id="chatgpt">ChatGPT</h2>
+            <h2 id="chatgpt" class="connector-heading"><img src="/mcp/docs/icons/openai-blossom-black.svg" width="29" height="29" alt="" aria-hidden="true"> ChatGPT</h2>
             <p>If your ChatGPT plan and workspace support custom apps, connect manually:</p>
             <ol>
             <li>Turn on developer mode in Settings, Apps, Advanced settings.</li>
             <li>In Settings, Apps, choose Create app, paste the server URL above and choose OAuth.</li>
             <li>Sign in with Google and allow access.</li>
             </ol>
-            <h2 id="codex">Codex</h2>
+            <h2 id="codex" class="connector-heading"><img src="/mcp/docs/icons/openai-blossom-black.svg" width="29" height="29" alt="" aria-hidden="true"> Codex</h2>
             <p>In the Codex CLI, run the two commands below. The second opens the browser to sign in. Restart or reopen Codex if the server doesn’t appear, and use <code>/mcp</code> to check the connection.</p>
             <pre><code>codex mcp add guidelines-online --url https://guidelines.online/mcp
 codex mcp login guidelines-online</code></pre>
