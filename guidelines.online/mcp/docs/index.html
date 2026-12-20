@@ -91,6 +91,7 @@
         .tool-list li:first-child { border-top: none; }
         .tool-list code { flex-shrink: 0; width: 230px; font-size: 0.95rem; }
         .tool-tag { display: inline-block; background: rgba(0, 175, 236, 0.1); color: rgb(0, 175, 236); padding: 2px 10px; border-radius: 99px; font-size: 0.75rem; font-weight: 500; text-transform: uppercase; letter-spacing: 0.05em; margin-left: 8px; white-space: nowrap; }
+        .tool-tag-delete { background: rgba(229, 62, 62, 0.1); color: rgb(204, 41, 41); }
         @media (max-width: 900px) { .tool-list li { flex-direction: column; gap: 4px; } .tool-list code { width: auto; } .copy-field { padding-left: 14px; } }
         .connector-heading { display: flex; align-items: center; gap: 12px; }
         .connector-heading svg { display: block; flex: 0 0 auto; }
@@ -153,23 +154,39 @@
             <p>Cursor shows "Needs login" next to the server: click it to sign in with Google in your browser.</p>
             <p>Claude Code: run <code>claude mcp add --transport http guidelines-online https://guidelines.online/mcp</code>, then type /mcp to sign in. VS Code, Windsurf and other apps: add https://guidelines.online/mcp as a remote HTTP MCP server; sign-in opens in your browser.</p>
             <h2 id="what-it-can-do">What it can do</h2>
-            <p>The connector reads your guides, and it can also create, edit, rename, move and delete them. Every change is published to your live guide page right away, and deleting a guide cannot be undone. It only works on guides in your own account. It does not send emails or messages, make payments or change who can access your account or your guides.</p>
+            <p>The connector has 19 tools. It reads your guides, and it can also create, edit, rename, move and delete them, and upload, recolor and delete their logos. Every change is published to your live guide page right away. It only works on guides in your own account. It does not send emails or messages, make payments or change who can access your account or your guides.</p>
+            <h3 id="tools-read">Reads only (7)</h3>
+            <p>These look things up and never change anything.</p>
             <ul class="tool-list">
-                <li><code>list_brand_guides</code><span>Lists the guides in your account.</span></li>
+                <li><code>list_brand_guides</code><span>Lists the guides in your account, with each guide&#x27;s link and public page.</span></li>
                 <li><code>get_brand_guidelines</code><span>Reads a whole guide as DESIGN.md, the same file as the guide&#x27;s .md export.</span></li>
                 <li><code>get_brand_assets</code><span>Logos with download links, colors, typefaces and brand strategy as data.</span></li>
-                <li><code>get_logo</code><span>Picks the approved logo version for a background color.</span></li>
+                <li><code>get_logo</code><span>Picks the approved logo version for a background color, with a download link.</span></li>
+                <li><code>get_logo_section</code><span>Shows a guide&#x27;s logo section: each logo, its color versions and how they are shown, with suggestions for what is missing.</span></li>
                 <li><code>check_colors</code><span>Checks colors against the brand palette (CIEDE2000).</span></li>
                 <li><code>check_guide_link</code><span>Checks whether a link is free for a new guide, with free alternatives if it is taken.</span></li>
-                <li><code>create_brand_guide</code><span>Creates and publishes a new guide with a company name and a free link. <span class="tool-tag">Changes your guide</span></span></li>
-                <li><code>update_brand_colors</code><span>Replaces a guide&#x27;s color palette. <span class="tool-tag">Changes your guide</span></span></li>
-                <li><code>update_typography</code><span>Sets a guide&#x27;s typefaces. <span class="tool-tag">Changes your guide</span></span></li>
-                <li><code>update_brand_strategy</code><span>Sets purpose, vision, mission, tagline, slogans, values, personality and tone of voice. <span class="tool-tag">Changes your guide</span></span></li>
-                <li><code>rename_brand_guide</code><span>Changes a guide&#x27;s company name. <span class="tool-tag">Changes your guide</span></span></li>
-                <li><code>change_guide_link</code><span>Moves a guide to a new free link. The old link stops working. <span class="tool-tag">Changes your guide</span></span></li>
-                <li><code>delete_brand_guide</code><span>Deletes a guide and its public page. Cannot be undone. <span class="tool-tag">Changes your guide</span></span></li>
             </ul>
-            <p>On the sign-in page you can allow reading only, and then the tools marked "Changes your guide" make no changes. Logos and applications are uploaded in the <a href="https://app.guidelines.online/">editor</a>.</p>
+            <h3 id="tools-change">Changes your guide (9)</h3>
+            <p>These write to your guide, and the new version replaces the old one on your live page right away.</p>
+            <ul class="tool-list">
+                <li><code>create_brand_guide</code><span>Creates and publishes a new guide with a company name and a free link. <span class="tool-tag">Changes your guide</span></span></li>
+                <li><code>update_brand_colors</code><span>Replaces a guide&#x27;s color palette. Colors left out are removed. <span class="tool-tag">Changes your guide</span></span></li>
+                <li><code>update_typography</code><span>Sets a guide&#x27;s typefaces. Typefaces left out are removed. <span class="tool-tag">Changes your guide</span></span></li>
+                <li><code>update_brand_strategy</code><span>Sets purpose, vision, mission, tagline, slogans, values, personality and tone of voice. <span class="tool-tag">Changes your guide</span></span></li>
+                <li><code>rename_brand_guide</code><span>Changes a guide&#x27;s company name. The link stays the same. <span class="tool-tag">Changes your guide</span></span></li>
+                <li><code>change_guide_link</code><span>Moves a guide to a new free link. The old link stops working. <span class="tool-tag">Changes your guide</span></span></li>
+                <li><code>upload_logo</code><span>Uploads a vector logo (SVG, or EPS, AI or PDF converted to SVG), or replaces the file already there. PNG and JPEG are refused. <span class="tool-tag">Changes your guide</span></span></li>
+                <li><code>create_logo_colorway</code><span>Makes a color version of the logo, such as white, black or the logo on a brand color. <span class="tool-tag">Changes your guide</span></span></li>
+                <li><code>update_logo_display</code><span>Changes how logos are shown: names, order, backgrounds, size, spacing and which versions appear. <span class="tool-tag">Changes your guide</span></span></li>
+            </ul>
+            <h3 id="tools-delete">Deletes (3)</h3>
+            <p>These remove things from your live guide right away.</p>
+            <ul class="tool-list">
+                <li><code>delete_logo</code><span>Deletes one color version of a logo, or a whole logo with all its versions. Upload it again to bring it back. <span class="tool-tag tool-tag-delete">Deletes</span></span></li>
+                <li><code>delete_logo_colorway</code><span>Deletes a color version from every logo in a guide. <span class="tool-tag tool-tag-delete">Deletes</span></span></li>
+                <li><code>delete_brand_guide</code><span>Deletes a guide and its public page. Cannot be undone. <span class="tool-tag tool-tag-delete">Deletes</span></span></li>
+            </ul>
+            <p>On the sign-in page you can allow reading only, and then the tools that change or delete make no changes. Applications are uploaded in the <a href="https://app.guidelines.online/">editor</a>.</p>
             <h2 id="public-guides">Public guides without signing in</h2>
             <p>Every published guide is also a read-only MCP server that anyone can add, at its own address followed by /mcp, such as https://guidelines.online/yourbrand/mcp.</p>
             <h2 id="support">Support</h2>
