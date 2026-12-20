@@ -142,7 +142,7 @@
             <h2 id="setup">Choose your app</h2>
             <p>Use the server URL above with <strong>Streamable HTTP</strong> (sometimes called Remote HTTPS) and <strong>OAuth</strong>. Sign in with Google when prompted. Choose read-only access if you only want the AI to use your guide. Write access can change or delete live content.</p>
             <nav class="app-jump" aria-label="Jump to app setup">
-                <a href="#claude">Claude</a><a href="#claude-code">Claude Code</a><a href="#chatgpt">ChatGPT</a><a href="#codex">Codex</a><a href="#cursor">Cursor / Grok Build</a><a href="#vscode">VS Code</a><a href="#copilot">GitHub Copilot CLI</a><a href="#gemini">Gemini CLI</a><a href="#antigravity">Antigravity</a><a href="#grok">Grok</a><a href="#grok-bot">Grok Bot</a><a href="#perplexity">Perplexity</a><a href="#other-apps">Windsurf &amp; others</a>
+                <a href="#claude">Claude</a><a href="#claude-code">Claude Code</a><a href="#chatgpt">ChatGPT</a><a href="#codex">Codex</a><a href="#cursor">Cursor / Grok Build</a><a href="#vscode">VS Code</a><a href="#copilot">GitHub Copilot CLI</a><a href="#gemini">Gemini CLI</a><a href="#antigravity">Antigravity</a><a href="#grok">Grok</a><a href="#grok-bot">Grok Bot</a><a href="#perplexity">Perplexity</a><a href="#other-apps">Windsurf &amp; others</a><a href="#local-agents">Local agents</a>
             </nav>
             <p>Want your assistant to walk you through it? Copy the setup instructions and paste them into chat. It can guide you, but you still need to approve the connection and sign in.</p>
             <div class="setup-actions">
@@ -208,6 +208,16 @@ codex mcp login guidelines-online</code></pre>
             <p>On a plan that supports custom remote connectors, open <strong>Settings → Connectors → Custom connector → Remote</strong>. Name it Guidelines Online, paste the server URL, select <strong>OAuth</strong>, and sign in. Workspace admins may need to enable custom connectors. See <a href="https://www.perplexity.ai/changelog/what-we-shipped---march-13-2026">Perplexity’s remote connector guide</a>.</p>
             <h2 id="other-apps" class="connector-heading"><img src="/mcp/docs/icons/windsurf-black.svg" width="29" height="29" alt="" aria-hidden="true"> Windsurf and other MCP clients</h2>
             <p>Use a client that supports remote Streamable HTTP and OAuth. Add <code>https://guidelines.online/mcp</code> as a remote server, then complete sign-in. Keep your existing servers and settings when merging config. If the client only supports local servers or legacy SSE, this URL won’t connect directly.</p>
+            <h2 id="local-agents">Local agents</h2>
+            <p>These agents run on your machine or Gateway and connect to the same hosted Guidelines Online server. Choose read-only access if the agent only needs to use your brand.</p>
+            <h3>OpenClaw</h3>
+            <p>Add Guidelines Online to your own Gateway and follow the sign-in link. See <a href="https://docs.openclaw.ai/tools/mcp">OpenClaw’s MCP setup</a>.</p>
+            <pre><code>openclaw mcp set guidelines-online '{"url":"https://guidelines.online/mcp","transport":"streamable-http","auth":"oauth"}'
+openclaw mcp login guidelines-online
+openclaw mcp doctor guidelines-online --probe</code></pre>
+            <h3>Hermes Agent</h3>
+            <p>Run this in your terminal, follow the browser sign-in, and choose which tools to enable. Start a new session or run <code>/reload mcp</code>. See <a href="https://hermesagent.com/docs/user-guide/features/mcp">Hermes Agent’s MCP setup</a>.</p>
+            <pre><code>hermes mcp add guidelines-online --url https://guidelines.online/mcp --auth oauth</code></pre>
             <p>To check the connection without changing anything, ask: &ldquo;List the Guidelines Online brand guides I can access. Do not change anything.&rdquo;</p>
             </div>
             <h2 id="what-it-can-do">What it can do</h2>
