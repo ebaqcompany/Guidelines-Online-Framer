@@ -136,69 +136,72 @@
 
         <nav class="toc" aria-label="On this page">
             <p class="toc-title">On this page</p>
-            <ul><li><a href="#get-the-file">Get your DESIGN.md</a></li><li><a href="#use-in-your-builder">Use it in AI tools</a></li><li><a href="#what-is-included">What gets exported</a></li><li><a href="#design-md-or-mcp">DESIGN.md or MCP?</a></li></ul>
+            <ul><li><a href="#get-the-file">Get your DESIGN.md link</a></li><li><a href="#use-in-your-builder">Use it in AI tools</a></li><li><a href="#what-is-included">What gets exported</a></li><li><a href="#design-md-or-mcp">DESIGN.md or MCP?</a></li></ul>
         </nav>
 
         <div class="article-content">
-            <h2 id="get-the-file">Get your DESIGN.md</h2>
+            <h2 id="get-the-file">Get your DESIGN.md link</h2>
             <ol>
                 <li><strong>Publish your brand guidelines</strong> in the <a href="https://app.guidelines.online/">Guidelines Online editor</a>. There’s no separate Markdown setup.</li>
                 <li><strong>Open your published style guide</strong> and click <strong>DESIGN.md</strong> below the &ldquo;Brand Guidelines&rdquo; heading. It opens the Markdown in a new tab. You can also add <code>.md</code> to the style guide URL.</li>
-                <li><strong>Copy the Markdown</strong> from the open tab, or add <code>?download=true</code> to its URL to save it as <code>DESIGN.md</code>. For example: <code>https://guidelines.online/your-brand.md?download=true</code>.</li>
+                <li><strong>Copy the link</strong> from the address bar and put it on its own line at the end of your prompt. No file attachment or MCP setup is needed for tools that can open the link.</li>
             </ol>
             <p>The same link serves a fresh export from your published brand guidelines. A file you already downloaded or text you pasted won’t update by itself.</p>
 
             <h2 id="use-in-your-builder">Use it in AI tools</h2>
-            <p>Choose your tool below. Use the Markdown as context for what you’re building, not as a replacement for a brief.</p>
+            <p>Start with your project brief, then paste the starter prompt below. Replace its example link with the DESIGN.md link for your own style guide.</p>
             <div class="builder-grid">
                 <section class="builder-card">
                     <h3><img src="/design-md/docs/icons/lovable.svg" width="30" height="30" alt="" loading="lazy"> Lovable</h3>
-                    <p>Paste the Markdown into the project chat before the first build or redesign. To keep key rules in later chats, add a short version under <strong>Project settings → Instructions</strong>.</p>
+                    <p>Paste your brief and the starter prompt into the project chat, with your DESIGN.md link at the end. For future chats, you can reference the same link under <strong>Project settings → Instructions</strong>.</p>
                     <a href="https://docs.lovable.dev/features/knowledge">Lovable project instructions <span aria-hidden="true">↗</span></a>
                 </section>
                 <section class="builder-card">
                     <h3><img src="/design-md/docs/icons/base44.png" width="30" height="30" alt="" loading="lazy"> Base44</h3>
-                    <p>In the first prompt, choose <strong>+ → Attach files</strong> and upload <code>DESIGN.md</code>. Tell Base44 which screen to build and to use the document for its visual style and copy.</p>
-                    <a href="https://docs.base44.com/Getting-Started/starting-from-your-first-prompt#attaching-files">Base44 file attachments <span aria-hidden="true">↗</span></a>
+                    <p>In your first prompt, tell Base44 which screen to build. Paste the starter prompt with your DESIGN.md link so Base44 knows which brand guidelines to follow for the design and copy.</p>
+                    <a href="https://docs.base44.com/Getting-Started/starting-from-your-first-prompt#using-a-prompt">Base44 prompting guide <span aria-hidden="true">↗</span></a>
                 </section>
                 <section class="builder-card">
                     <h3><img src="/design-md/docs/icons/bolt.svg" width="30" height="30" alt="" loading="lazy"> Bolt</h3>
-                    <p>Attach <code>DESIGN.md</code> in the project chat and ask Bolt to save it at the project root. In <strong>Project settings → Knowledge</strong>, add a rule to read it before changing UI.</p>
-                    <a href="https://support.bolt.new/integrations/google-stitch#add-your-stitch-design-system-to-bolt">Bolt DESIGN.md workflow <span aria-hidden="true">↗</span></a>
+                    <p>Paste the starter prompt and your DESIGN.md link into the project chat. For a longer project, put the link in <strong>Project settings → Knowledge</strong> and ask Bolt to check it before changing the UI.</p>
+                    <a href="https://support.bolt.new/prompting/prompting-effectively">Bolt prompting guide <span aria-hidden="true">↗</span></a>
                 </section>
                 <section class="builder-card">
                     <h3><img src="/design-md/docs/icons/replit.svg" width="30" height="30" alt="" loading="lazy"> Replit</h3>
-                    <p>Attach the Markdown to your Agent prompt. To reuse it across the project, save it at the project root and add a line to <code>replit.md</code> asking Agent to read it before changing the UI.</p>
+                    <p>Paste your brief and the starter prompt into Agent. To reuse the guidelines, add the same DESIGN.md link to <code>replit.md</code> and ask Agent to read it before changing the UI.</p>
                     <a href="https://docs.replit.com/features/agent/overview">Replit Agent inputs <span aria-hidden="true">↗</span></a>
                 </section>
                 <section class="builder-card">
                     <h3><img src="/design-md/docs/icons/v0.svg" width="30" height="30" alt="" loading="lazy"> v0</h3>
-                    <p>In the chat input, choose <strong>+ → Upload from computer</strong>. Attach the Markdown if accepted, or paste the contents. Ask v0 to use the named tokens for your next page and attach the SVG separately if needed.</p>
+                    <p>Paste the starter prompt into the chat with your DESIGN.md link. Tell v0 which page or component to build and ask it to use the named design tokens from the guidelines.</p>
                     <a href="https://v0.app/docs/images-and-videos">v0 file uploads <span aria-hidden="true">↗</span></a>
                 </section>
                 <section class="builder-card">
                     <h3><img src="/design-md/docs/icons/claude.svg" width="30" height="30" alt="" loading="lazy"> Claude</h3>
-                    <p>Paste the Markdown into a chat, or save it as <code>DESIGN.txt</code> and add it to the project’s <strong>Files</strong> for reuse. In Claude Code, keep <code>DESIGN.md</code> in the repo and reference it in your prompt or <code>CLAUDE.md</code>.</p>
+                    <p>Paste the starter prompt and your DESIGN.md link into Claude or Claude Code. In Claude Code, you can also reference the link in <code>CLAUDE.md</code> for future tasks.</p>
                     <a href="https://support.claude.com/en/articles/8241126-upload-files-to-claude">Claude file uploads <span aria-hidden="true">↗</span></a>
                 </section>
                 <section class="builder-card">
                     <h3><img src="/mcp/docs/icons/codex-legacy-black.svg" width="30" height="30" alt="" loading="lazy"> Codex</h3>
-                    <p>Save <code>DESIGN.md</code> in the repository and ask Codex to read it before implementing UI. To make that consistent across tasks, add a short reference to it in <code>AGENTS.md</code>.</p>
+                    <p>Paste the starter prompt and your DESIGN.md link into the task. For future tasks, reference the link in <code>AGENTS.md</code> and ask Codex to read it before changing the UI.</p>
                     <a href="https://learn.chatgpt.com/docs/agent-configuration/agents-md">Codex project instructions <span aria-hidden="true">↗</span></a>
                 </section>
                 <section class="builder-card builder-card--other">
                     <h3><svg class="builder-generic-icon" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8m-8 4h6"/></svg> Using another AI tool?</h3>
-                    <p>Paste the Markdown into its prompt or add it to project context. Only share the export URL instead if it can fetch external links.</p>
+                    <p>Paste the starter prompt with your DESIGN.md link. If the tool can’t open URLs, copy the Markdown from the browser tab and paste it beneath the prompt instead.</p>
                     <a href="#starter-prompt-heading">Use the starter prompt <span aria-hidden="true">↓</span></a>
                 </section>
             </div>
             <h3 id="starter-prompt-heading">A starter prompt for any AI tool</h3>
-            <pre class="prompt"><code id="starter-prompt">Read the brand guidelines in DESIGN.md before building this page. Use the published color tokens and typography roles. Choose the existing logo variant for the background and use its SVG or linked asset; don't redraw it. Follow the brand voice, and flag anything you can't load or that the brand guidelines don't specify.</code></pre>
+            <p>Copy this prompt and replace the last line with your own DESIGN.md link.</p>
+            <pre class="prompt"><code id="starter-prompt">Read the brand guidelines at the link below before building this page. Use the published colors and typography. Choose the approved logo for the background, use its SVG or linked asset, and follow the brand voice. Tell me if you can’t open the link or if anything is missing.
+
+https://guidelines.online/your-brand.md</code></pre>
             <div class="actions">
                 <button type="button" class="copy-button" data-copy-target="starter-prompt">Copy starter prompt</button>
                 <span id="prompt-copy-status" class="copy-status" role="status"></span>
             </div>
-            <p style="margin-top:20px">Tools handle files and URLs differently. If yours can’t fetch a linked logo, download the approved SVG and upload it to that project. Review the result against your brand guidelines, including logo choice, typography and color contrast.</p>
+            <p style="margin-top:20px">If your tool can’t open the DESIGN.md link, paste the Markdown itself into the chat. If it can read the guidelines but can’t fetch a linked logo, add the approved SVG separately. Review the result against your brand guidelines.</p>
 
             <h2 id="what-is-included">What gets exported</h2>
             <ul>
