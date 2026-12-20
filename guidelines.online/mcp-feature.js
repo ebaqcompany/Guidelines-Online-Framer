@@ -12,12 +12,13 @@
 // The SVG is inlined (not an <img>) so the buttons can react; it loads when the row nears the viewport.
 // The tablet rule at the top keeps the paragraph in cards 1 and 3 as narrow as in cards 2 and 4.
 (function () {
-  var DOCS_URL = "https://guidelines.online/mcp/docs";
+  var DOCS_URL = "/mcp/docs";
+  var DESIGN_DOCS_URL = "/design-md/docs";
   var ROW_ID = "mcp-feature";
   var FOOTER_ID = "mcp-footer-link";
   var HEADLINE = "Connect through MCP";
   var BODY =
-    "Connect Claude, ChatGPT, Cursor or any other AI to read and write your guidelines, so everything they make stays on brand.";
+    "Connect an AI tool through MCP to read your guide or make authorized edits. For a builder that only needs your brand rules, share DESIGN.md instead.";
   var LINK_TEXT = "How to connect MCP";
   var SCENE_URL = "/mcp-scene.svg";
 
@@ -27,6 +28,7 @@
     "#" + ROW_ID + " .mcp-slot svg{position:absolute;inset:0;width:100%;height:100%;display:block}" +
     "#" + ROW_ID + " .mcp-link{display:block;margin-top:12px}" +
     "#" + ROW_ID + " .mcp-link a{color:rgb(0,175,236);text-decoration:none}" +
+    "#" + ROW_ID + " .mcp-link a + a{margin-inline-start:16px}" +
     "#" + ROW_ID + " .mcp-link a:hover{text-decoration:underline}" +
     // Tablet: cards 1 and 3 let the paragraph run the full width; match cards 2 and 4 (559px).
     "@media (min-width:810px) and (max-width:1399.98px){.framer-1vt4jcc,.framer-id16rc{flex:0 1 auto!important;width:100%!important;max-width:559px!important;margin-left:auto!important;margin-right:auto!important}}";
@@ -58,7 +60,7 @@
       var link = document.createElement("p");
       link.className = "framer-text mcp-link";
       link.setAttribute("style", p.getAttribute("style") || "");
-      link.innerHTML = '<a href="' + DOCS_URL + '" target="_blank" rel="noopener">' + LINK_TEXT + " →</a>";
+      link.innerHTML = '<a href="' + DOCS_URL + '" target="_blank" rel="noopener">' + LINK_TEXT + ' →</a><a href="' + DESIGN_DOCS_URL + '" target="_blank" rel="noopener">Use DESIGN.md →</a>';
       p.parentNode.appendChild(link);
     }
     Array.prototype.forEach.call(row.querySelectorAll("[data-framer-name]"), function (el) {

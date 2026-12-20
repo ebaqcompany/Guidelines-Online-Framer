@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>DESIGN.md Docs: use your brand guide in AI website builders | Guidelines Online</title>
+    <meta name="description" content="Export a DESIGN.md from your published brand guide and give AI website builders your exact logos, colors, typography and voice without setting up MCP.">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="DESIGN.md Docs | Guidelines Online">
+    <meta property="og:description" content="Use your published brand guide in AI tools as a Markdown file. No connector required.">
+    <meta property="og:url" content="https://www.guidelines.online/design-md/docs">
+    <meta property="og:site_name" content="Guidelines Online">
+    <link rel="canonical" href="https://www.guidelines.online/design-md/docs">
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        html { font-size: 16px; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+        body { font-family: 'Geist', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background-color: #f1f1f1; color: #1e1e1e; line-height: 1.7; min-height: 100vh; }
+        @font-face { font-family: 'Geist'; font-style: normal; font-weight: 400; font-display: swap; src: url(/fonts.gstatic.com/s/geist/v4/gyByhwUxId8gMEwcGFU.woff2) format('woff2'); }
+        @font-face { font-family: 'Geist'; font-style: normal; font-weight: 500; font-display: swap; src: url(/fonts.gstatic.com/s/geist/v4/gyByhwUxId8gMEwcGFU.woff2) format('woff2'); }
+        @font-face { font-family: 'Geist'; font-style: normal; font-weight: 700; font-display: swap; src: url(/fonts.gstatic.com/s/geist/v4/gyByhwUxId8gMEwcGFU.woff2) format('woff2'); }
+        a { color: rgb(0, 175, 236); text-decoration: none; }
+        a:hover { text-decoration: underline; }
+        img { max-width: 100%; height: auto; }
+        .navbar-wrapper { position: fixed; top: 20px; left: 50%; transform: translateX(-50%); z-index: 1000; width: auto; }
+        .navbar { background: white; border: 1px solid rgb(230, 230, 230); border-radius: 99px; padding: 12px 12px 12px 24px; display: flex; align-items: center; gap: 40px; }
+        .navbar-logo { display: grid; place-items: center; flex: 0 0 44px; width: 44px; height: 44px; border-radius: 10px; }
+        .navbar-logo img { display: block; width: 34px; height: 34px; max-width: none; object-fit: contain; }
+        .navbar-logo:focus-visible { outline: 2px solid #008cc8; outline-offset: 3px; }
+        .navbar-links { display: flex; align-items: center; gap: 40px; }
+        .navbar-links a { font-size: 20px; color: rgb(30, 30, 30); transition: opacity 0.2s; font-weight: 400; }
+        .navbar-links a:hover { opacity: 0.7; text-decoration: none; }
+        .navbar-cta { background: rgb(0, 175, 236); color: white !important; padding: 15px 30px; border-radius: 99px; font-size: 22px; font-weight: 400; line-height: 30px; transition: opacity 0.2s; white-space: nowrap; }
+        .navbar-cta:hover { opacity: 0.9; text-decoration: none; }
+        .page-content { padding-top: 100px; }
+        .article-container { background: white; border: 1px solid #e6e6e6; border-radius: 20px; margin: 40px; padding: 60px; max-width: 900px; margin-left: auto; margin-right: auto; }
+        .breadcrumb { display: flex; align-items: center; gap: 8px; font-size: 0.875rem; color: rgba(30, 30, 30, 0.6); margin-bottom: 32px; }
+        .breadcrumb a { color: rgba(30, 30, 30, 0.6); }
+        .breadcrumb a:hover { color: rgb(0, 175, 236); }
+        .breadcrumb-separator { color: rgba(30, 30, 30, 0.3); }
+        .article-header { margin-bottom: 40px; }
+        .article-title { font-size: 3rem; font-weight: 400; letter-spacing: -0.03em; line-height: 1.1; margin-bottom: 24px; }
+        .article-excerpt { font-size: 1.25rem; color: rgba(30, 30, 30, 0.7); line-height: 1.6; }
+        .article-content h2 { font-size: 2rem; font-weight: 500; letter-spacing: -0.02em; margin: 48px 0 24px; padding-top: 24px; border-top: 1px solid #e6e6e6; }
+        .article-content h2:first-child { margin-top: 0; padding-top: 0; border-top: none; }
+        .article-content p { margin-bottom: 20px; font-size: 1.1rem; line-height: 1.8; }
+        .article-content ul, .article-content ol { margin: 20px 0; padding-left: 24px; }
+        .article-content li { margin-bottom: 12px; font-size: 1.1rem; line-height: 1.7; }
+        .article-content strong { font-weight: 600; }
+        .article-content pre { background: #f5f5f5; padding: 20px; border-radius: 8px; overflow-x: auto; font-size: 0.9rem; margin: 20px 0; }
+        .article-content code { font-family: 'SF Mono', Monaco, monospace; }
+        .toc { background: #f9f9f9; border-radius: 12px; padding: 24px; margin-bottom: 32px; border: 1px solid #e6e6e6; }
+        .toc-title { font-size: 0.875rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: rgba(30, 30, 30, 0.6); margin-bottom: 16px; }
+        .toc ul { list-style: none; padding: 0; margin: 0; }
+        .toc li { margin-bottom: 8px; font-size: 0.95rem; }
+        .toc a { color: #1e1e1e; }
+        .toc a:hover { color: rgb(0, 175, 236); }
+        .footer { padding: 60px 40px 40px; text-align: center; }
+        .footer-logo { display: inline-block; margin-bottom: 32px; }
+        .footer-logo img { height: 80px; width: auto; }
+        .footer-links { display: flex; justify-content: center; gap: 32px; margin-bottom: 20px; }
+        .footer-links a { color: rgb(30, 30, 30); font-size: 16px; transition: opacity 0.2s; }
+        .footer-links a:hover { opacity: 0.7; text-decoration: none; }
+        .footer-copyright { color: rgba(30, 30, 30, 0.5); font-size: 14px; }
+        @media (max-width: 1100px) { .navbar-wrapper { width: calc(100% - 40px); left: 20px; transform: none; } .navbar { width: 100%; justify-content: space-between; } }
+        @media (max-width: 900px) { .navbar-links { display: none; } .navbar { padding: 12px 12px 12px 20px; } .article-container { margin: 20px; padding: 32px 24px; } .article-title { font-size: 2rem; } .footer { padding: 40px 20px; } }
+        .copy-field { display: flex; align-items: center; gap: 12px; background: #f5f5f5; border: 1px solid #e6e6e6; border-radius: 12px; padding: 10px 10px 10px 20px; margin-top: 28px; }
+        .copy-field code { flex: 1; font-family: 'SF Mono', Monaco, monospace; font-size: 1rem; overflow-wrap: anywhere; }
+        .copy-button { flex-shrink: 0; background: rgb(0, 175, 236); color: white; border: none; border-radius: 99px; padding: 8px 18px; font: inherit; font-size: 0.95rem; cursor: pointer; transition: opacity 0.2s; }
+        .copy-button:hover { opacity: 0.9; }
+        .article-content p code, .article-content li code { background: #f5f5f5; border-radius: 6px; padding: 2px 6px; font-size: 0.95em; word-break: break-word; }
+
+        .article-content a, .article-excerpt a { color: #006e99; text-decoration: underline; text-underline-offset: .18em; }
+        .article-content [id] { scroll-margin-top: 110px; }
+        .footer-links { flex-wrap: wrap; row-gap: 12px; }
+        .docs-nav { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
+        .docs-nav a { border: 1px solid #dedede; border-radius: 999px; color: #1e1e1e; padding: 5px 14px; font-size: .9rem; }
+        .docs-nav a[aria-current] { background: #eaf8fd; border-color: #bfe8f7; color: #006387; font-weight: 600; }
+        .docs-nav a:focus-visible, .copy-button:focus-visible { outline: 2px solid #007dab; outline-offset: 3px; }
+        .ai-chip { display: inline-flex; vertical-align: middle; color: #006e99; margin-inline: 2px; }
+        .copy-button { background: #006e99; min-height: 44px; }
+        .prompt { white-space: pre-wrap; overflow-wrap: anywhere; }
+        .copy-status { margin-left: 12px; color: #444; font-size: .9rem; }
+        .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; margin-top: 14px; }
+        @media (max-width: 430px) { .navbar { gap: 14px; } .navbar-cta { font-size: 17px; padding: 8px 19px; } .copy-field { padding-left: 12px; } .copy-field code { font-size: .85rem; } }
+    </style>
+<link rel="icon" href="/mcp/directory/guidelines-online-icon-cyan.png" type="image/png" sizes="387x387"><link rel="shortcut icon" href="/favicon.ico"><link rel="apple-touch-icon" href="/mcp/directory/guidelines-online-icon-cyan.png"><link rel="stylesheet" href="/js/analytics-consent.css">
+<script defer src="/js/analytics-consent.js" data-public-page="/design-md/docs"></script>
+</head>
+<body>
+    <div class="navbar-wrapper">
+        <nav class="navbar">
+            <a href="/" class="navbar-logo" aria-label="Guidelines Online home"><img src="/framerusercontent.com/images/INI000emkqVqonNDvwgcop2Bpo8.png" width="34" height="34" alt=""></a>
+            <div class="navbar-links">
+                <a href="/#about">About</a>
+                <a href="/blog/">Blog</a>
+                <a href="/#pricing">Pricing</a>
+                <a href="/#showcase">Showcase</a>
+            </div>
+            <a href="https://app.guidelines.online/" class="navbar-cta" target="_blank" rel="noopener">Launch App</a>
+        </nav>
+    </div>
+
+    <main class="page-content">
+    <article class="article-container">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+            <a href="/">Home</a>
+            <span class="breadcrumb-separator" aria-hidden="true">/</span>
+            <span>DESIGN.md Docs</span>
+        </nav>
+        <nav class="docs-nav" aria-label="Documentation">
+            <a href="/design-md/docs" aria-current="page">DESIGN.md Docs</a>
+            <a href="/mcp/docs">MCP Docs</a>
+        </nav>
+
+        <header class="article-header">
+            <h1 class="article-title">Bring your brand guide into AI builders</h1>
+            <p class="article-excerpt">Publish your guide once. Guidelines Online automatically creates a <strong>DESIGN.md</strong> from it, so you can give an AI tool your actual colors, typography, logos and voice without setting up a connector.</p>
+            <div class="copy-field">
+                <code id="export-pattern">https://guidelines.online<wbr>/your-brand.md</code>
+                <button type="button" class="copy-button" data-copy-target="export-pattern" aria-label="Copy example DESIGN.md URL">Copy</button>
+            </div>
+            <div class="actions">
+                <span>Replace <code>your-brand</code> with your guide’s slug.</span>
+                <span id="url-copy-status" class="copy-status" role="status"></span>
+            </div>
+        </header>
+
+        <nav class="toc" aria-label="On this page">
+            <p class="toc-title">On this page</p>
+            <ul><li><a href="#get-the-file">Get your DESIGN.md</a></li><li><a href="#use-in-your-builder">Use it in an AI builder</a></li><li><a href="#what-is-included">What gets exported</a></li><li><a href="#design-md-or-mcp">DESIGN.md or MCP?</a></li></ul>
+        </nav>
+
+        <div class="article-content">
+            <h2 id="get-the-file">Get your DESIGN.md</h2>
+            <ol>
+                <li><strong>Publish your guide</strong> in the <a href="https://app.guidelines.online/">Guidelines Online editor</a>. There’s no separate Markdown setup.</li>
+                <li><strong>Open the published guide</strong> and click the AI chip icon <span class="ai-chip"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20v2m0-20v2m4 5v6m1 5v2m0-20v2M2 12h2m-2 5h2M2 7h2m16 5h2m-2 5h2m-2-10h2M7 20v2M7 2v2m1 9h4m-4 2v-4a2 2 0 014 0v4"/><rect x="4" y="4" width="16" height="16" rx="2"/></svg></span> in the header labeled <em>Open DESIGN.md for AI tools</em>. It opens the Markdown in a new tab. You can also add <code>.md</code> to the guide URL.</li>
+                <li><strong>Copy the Markdown</strong> from the open tab, or add <code>?download=true</code> to its URL to save it as <code>DESIGN.md</code>. For example: <code>https://guidelines.online/your-brand.md?download=true</code>.</li>
+            </ol>
+            <p>The same link serves a fresh export from the published guide. A file you already downloaded or text you pasted won’t update by itself.</p>
+
+            <h2 id="use-in-your-builder">Use it in an AI builder</h2>
+            <p>In Lovable, Base44, Replit, Bolt, Claude or Codex, share the guide as project context. Paste the Markdown into your prompt, attach the file if your tool accepts Markdown files, or add <code>DESIGN.md</code> to your project if your coding tool can read local files. Give it the export link only if it can fetch external URLs.</p>
+            <p>Try this alongside your DESIGN.md:</p>
+            <pre class="prompt"><code id="starter-prompt">Read DESIGN.md before building this page. Use the published color tokens and typography roles. Choose the existing logo variant for the background and use its SVG or linked asset; don't redraw it. Follow the brand voice, and flag anything you can't load or that the guide doesn't specify.</code></pre>
+            <div class="actions">
+                <button type="button" class="copy-button" data-copy-target="starter-prompt">Copy starter prompt</button>
+                <span id="prompt-copy-status" class="copy-status" role="status"></span>
+            </div>
+            <p style="margin-top:20px">Tools handle files and URLs differently. If yours can’t fetch a linked logo, download the approved SVG and upload it to that project. Review the result against the guide, including logo choice, typography and color contrast.</p>
+
+            <h2 id="what-is-included">What gets exported</h2>
+            <ul>
+                <li><strong>Design tokens:</strong> named colors and typography roles in YAML, with text-color guidance where colors are defined.</li>
+                <li><strong>Logos:</strong> original files linked by variant with background and color notes. Small SVGs may also be inline; other variants stay linked.</li>
+                <li><strong>More brand context:</strong> strategy, applications and usage guidance when present, plus links and CSS for published custom font files if supplied. Use font assets only where your license allows.</li>
+            </ul>
+            <p>The export is based on the guide you actually published. Missing assets or sections aren’t filled in.</p>
+
+            <h2 id="design-md-or-mcp">DESIGN.md or MCP?</h2>
+            <p><strong>Use DESIGN.md</strong> when a tool needs to read your brand rules to build or write something. It’s a portable, read-only snapshot. Sharing it does not give anyone access to your account or permission to change your guide.</p>
+            <p><strong>Use MCP</strong> for a connected workflow. A published guide has a public read-only MCP endpoint. For account access, connect and sign in: read-only still cannot edit, and authorized write access can create or update guides you own. <a href="/mcp/docs">See MCP setup and permissions</a>.</p>
+        </div>
+    </article>
+    </main>
+
+        <footer class="footer">
+            <a href="/" class="footer-logo"><img src="/framerusercontent.com/images/WBq3XHiwxHBndfcmO3vpZRHf1k.svg" alt="Guidelines Online"></a>
+            <div class="footer-links">
+                <a href="/terms">Terms of Use</a>
+                <a href="/privacy">Privacy Policy</a>
+                <a href="/mcp/docs">MCP Docs</a>
+                <a href="/design-md/docs" aria-current="page">DESIGN.md Docs</a>
+            </div>
+            <p class="footer-copyright">&copy;2025 Copyright Guidelines.Online</p>
+        </footer>
+    <script>
+        document.querySelectorAll('[data-copy-target]').forEach(function (button) {
+            var target = document.getElementById(button.dataset.copyTarget);
+            var status = document.getElementById(target.id === 'starter-prompt' ? 'prompt-copy-status' : 'url-copy-status');
+            button.addEventListener('click', async function () {
+                try {
+                    await navigator.clipboard.writeText(target.textContent.trim());
+                    status.textContent = 'Copied.';
+                } catch (error) {
+                    status.textContent = 'Select and copy the text manually.';
+                }
+            });
+        });
+    </script>
+</body>
+</html>

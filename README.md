@@ -14,6 +14,7 @@ as they are.
 | --- | --- |
 | `/` | `guidelines.online/index.html` (Framer page, hydrated by the bundle below) |
 | `/blog/`, `/blog/<post>.html` | `guidelines.online/blog/` (hand-written HTML) |
+| `/mcp/docs`, `/design-md/docs` | MCP setup and DESIGN.md export docs, each with its own directory and `index.html` |
 | `/privacy`, `/terms` | `guidelines.online/privacy/index.html`, `guidelines.online/terms/index.html` |
 | `/images/examples/og/*` | showcase thumbnails |
 | `/mcp-feature.js` | adds the fourth feature row (MCP connector) and the footer "MCP Docs" link |

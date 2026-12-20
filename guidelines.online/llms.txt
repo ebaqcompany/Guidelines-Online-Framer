@@ -6,6 +6,7 @@
 
 - [Website](https://www.guidelines.online/)
 - [Guide editor](https://app.guidelines.online/)
+- [DESIGN.md export and AI builder setup](https://www.guidelines.online/design-md/docs)
 - [MCP setup and tool reference](https://www.guidelines.online/mcp/docs)
 - [Public plugin package and on-brand skill](https://github.com/ebaqcompany/guidelines-online-plugin)
 - [Official MCP Registry entry](https://registry.modelcontextprotocol.io/v0.1/servers?search=online.guidelines%2Fguidelines-online)

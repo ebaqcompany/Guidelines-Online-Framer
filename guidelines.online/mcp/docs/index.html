@@ -71,7 +71,7 @@
         .footer { padding: 60px 40px 40px; text-align: center; }
         .footer-logo { display: inline-block; margin-bottom: 32px; }
         .footer-logo img { height: 80px; width: auto; }
-        .footer-links { display: flex; justify-content: center; gap: 32px; margin-bottom: 20px; }
+        .footer-links { display: flex; justify-content: center; gap: 12px 32px; flex-wrap: wrap; margin-bottom: 20px; }
         .footer-links a { color: rgb(30, 30, 30); font-size: 16px; transition: opacity 0.2s; }
         .footer-links a:hover { opacity: 0.7; text-decoration: none; }
         .footer-copyright { color: rgba(30, 30, 30, 0.5); font-size: 14px; }
@@ -134,6 +134,7 @@
         <header class="article-header">
             <h1 class="article-title">Connect your brand guidelines to your AI tools</h1>
             <p class="article-excerpt">Connect guidelines.online to your AI app. It reads your logos, colors, typography and brand strategy before it designs or writes anything, and it can update your guides for you. Preview a new brand import before publishing, or edit an existing guide live.</p>
+            <p style="margin-top:16px">Only need to give an AI tool your brand rules? <a href="/design-md/docs">Use DESIGN.md without a connector</a>.</p>
             <div class="copy-field">
                 <code id="server-url">https://guidelines.online/mcp</code>
                 <button type="button" class="copy-button" data-copy="https://guidelines.online/mcp">Copy</button>
@@ -288,7 +289,8 @@ openclaw mcp doctor guidelines-online --probe</code></pre>
             <div class="footer-links">
                 <a href="/terms">Terms of Use</a>
                 <a href="/privacy">Privacy Policy</a>
-                <a href="https://www.guidelines.online/mcp/docs">MCP Docs</a>
+                <a href="/mcp/docs" aria-current="page">MCP Docs</a>
+                <a href="/design-md/docs">DESIGN.md Docs</a>
             </div>
             <p class="footer-copyright">&copy;2025 Copyright Guidelines.Online</p>
         </footer>
