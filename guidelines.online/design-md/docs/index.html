@@ -76,6 +76,16 @@
         .docs-nav a { border: 1px solid #dedede; border-radius: 999px; color: #1e1e1e; padding: 5px 14px; font-size: .9rem; }
         .docs-nav a[aria-current] { background: #eaf8fd; border-color: #bfe8f7; color: #006387; font-weight: 600; }
         .docs-nav a:focus-visible, .copy-button:focus-visible { outline: 2px solid #007dab; outline-offset: 3px; }
+        .builder-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 24px 0 32px; }
+        .builder-card { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; border: 1px solid #dedede; border-radius: 14px; padding: 20px; min-width: 0; }
+        .builder-card h3 { display: flex; align-items: center; gap: 12px; font-size: 1.1rem; line-height: 1.2; font-weight: 600; }
+        .builder-card img { width: 30px; height: 30px; object-fit: contain; flex: 0 0 30px; }
+        .builder-card p { font-size: .98rem; line-height: 1.55; margin: 0; }
+        .builder-card > a { font-size: .9rem; line-height: 1.4; margin-top: auto; padding-top: 3px; }
+        .builder-card--other { background: #f7f8fa; }
+        .builder-generic-icon { width: 30px; height: 30px; flex: 0 0 30px; color: #006e99; }
+        #starter-prompt-heading { font-size: 1.25rem; font-weight: 600; margin: 28px 0 12px; }
+        @media (max-width: 620px) { .builder-grid { grid-template-columns: 1fr; } }
         .ai-chip { display: inline-flex; vertical-align: middle; color: #006e99; margin-inline: 2px; }
         .copy-button { background: #006e99; min-height: 44px; }
         .prompt { white-space: pre-wrap; overflow-wrap: anywhere; }
@@ -140,9 +150,51 @@
             <p>The same link serves a fresh export from the published guide. A file you already downloaded or text you pasted won’t update by itself.</p>
 
             <h2 id="use-in-your-builder">Use it in an AI builder</h2>
-            <p>In Lovable, Base44, Replit, Bolt, Claude or Codex, share the guide as project context. Paste the Markdown into your prompt, attach the file if your tool accepts Markdown files, or add <code>DESIGN.md</code> to your project if your coding tool can read local files. Give it the export link only if it can fetch external URLs.</p>
-            <p>Try this alongside your DESIGN.md:</p>
-            <pre class="prompt"><code id="starter-prompt">Read DESIGN.md before building this page. Use the published color tokens and typography roles. Choose the existing logo variant for the background and use its SVG or linked asset; don't redraw it. Follow the brand voice, and flag anything you can't load or that the guide doesn't specify.</code></pre>
+            <p>Choose your tool below. Use the Markdown as context for what you’re building, not as a replacement for a brief.</p>
+            <div class="builder-grid">
+                <section class="builder-card">
+                    <h3><img src="/design-md/docs/icons/lovable.svg" width="30" height="30" alt="" loading="lazy"> Lovable</h3>
+                    <p>Paste the Markdown into the project chat before the first build or redesign. To keep key rules in later chats, add a short version under <strong>Project settings → Instructions</strong>.</p>
+                    <a href="https://docs.lovable.dev/features/knowledge">Lovable project instructions <span aria-hidden="true">↗</span></a>
+                </section>
+                <section class="builder-card">
+                    <h3><img src="/design-md/docs/icons/base44.png" width="30" height="30" alt="" loading="lazy"> Base44</h3>
+                    <p>In the first prompt, choose <strong>+ → Attach files</strong> and upload <code>DESIGN.md</code>. Tell Base44 which screen to build and to use the document for its visual style and copy.</p>
+                    <a href="https://docs.base44.com/Getting-Started/starting-from-your-first-prompt#attaching-files">Base44 file attachments <span aria-hidden="true">↗</span></a>
+                </section>
+                <section class="builder-card">
+                    <h3><img src="/design-md/docs/icons/bolt.svg" width="30" height="30" alt="" loading="lazy"> Bolt</h3>
+                    <p>Attach <code>DESIGN.md</code> in the project chat and ask Bolt to save it at the project root. In <strong>Project settings → Knowledge</strong>, add a rule to read it before changing UI.</p>
+                    <a href="https://support.bolt.new/integrations/google-stitch#add-your-stitch-design-system-to-bolt">Bolt DESIGN.md workflow <span aria-hidden="true">↗</span></a>
+                </section>
+                <section class="builder-card">
+                    <h3><img src="/design-md/docs/icons/replit.svg" width="30" height="30" alt="" loading="lazy"> Replit</h3>
+                    <p>Attach the Markdown to your Agent prompt. To reuse it across the project, save it at the project root and add a line to <code>replit.md</code> asking Agent to read it before changing the UI.</p>
+                    <a href="https://docs.replit.com/features/agent/overview">Replit Agent inputs <span aria-hidden="true">↗</span></a>
+                </section>
+                <section class="builder-card">
+                    <h3><img src="/design-md/docs/icons/v0.svg" width="30" height="30" alt="" loading="lazy"> v0</h3>
+                    <p>In the chat input, choose <strong>+ → Upload from computer</strong>. Attach the Markdown if accepted, or paste the contents. Ask v0 to use the named tokens for your next page and attach the SVG separately if needed.</p>
+                    <a href="https://v0.app/docs/images-and-videos">v0 file uploads <span aria-hidden="true">↗</span></a>
+                </section>
+                <section class="builder-card">
+                    <h3><img src="/design-md/docs/icons/claude.svg" width="30" height="30" alt="" loading="lazy"> Claude</h3>
+                    <p>Paste the Markdown into a chat, or save it as <code>DESIGN.txt</code> and add it to the project’s <strong>Files</strong> for reuse. In Claude Code, keep <code>DESIGN.md</code> in the repo and reference it in your prompt or <code>CLAUDE.md</code>.</p>
+                    <a href="https://support.claude.com/en/articles/8241126-upload-files-to-claude">Claude file uploads <span aria-hidden="true">↗</span></a>
+                </section>
+                <section class="builder-card">
+                    <h3><img src="/mcp/docs/icons/codex-legacy-black.svg" width="30" height="30" alt="" loading="lazy"> Codex</h3>
+                    <p>Save <code>DESIGN.md</code> in the repository and ask Codex to read it before implementing UI. To make that consistent across tasks, add a short reference to it in <code>AGENTS.md</code>.</p>
+                    <a href="https://learn.chatgpt.com/docs/agent-configuration/agents-md">Codex project instructions <span aria-hidden="true">↗</span></a>
+                </section>
+                <section class="builder-card builder-card--other">
+                    <h3><svg class="builder-generic-icon" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8m-8 4h6"/></svg> Another builder?</h3>
+                    <p>Paste the Markdown into its prompt or add it to project context. Only share the export URL instead if it can fetch external links.</p>
+                    <a href="#starter-prompt-heading">Use the starter prompt <span aria-hidden="true">↓</span></a>
+                </section>
+            </div>
+            <h3 id="starter-prompt-heading">A starter prompt for any builder</h3>
+            <pre class="prompt"><code id="starter-prompt">Read the supplied brand guide (DESIGN.md) before building this page. Use the published color tokens and typography roles. Choose the existing logo variant for the background and use its SVG or linked asset; don't redraw it. Follow the brand voice, and flag anything you can't load or that the guide doesn't specify.</code></pre>
             <div class="actions">
                 <button type="button" class="copy-button" data-copy-target="starter-prompt">Copy starter prompt</button>
                 <span id="prompt-copy-status" class="copy-status" role="status"></span>
