@@ -141,7 +141,7 @@
             <h2 id="setup">Choose your app</h2>
             <p>Use the server URL above with <strong>Streamable HTTP</strong> (sometimes called Remote HTTPS) and <strong>OAuth</strong>. Sign in with Google when prompted. Choose read-only access if you only want the AI to use your guide. Write access can change or delete live content.</p>
             <nav class="app-jump" aria-label="Jump to app setup">
-                <a href="#claude">Claude</a><a href="#claude-code">Claude Code</a><a href="#chatgpt">ChatGPT</a><a href="#codex">Codex</a><a href="#cursor">Cursor / Grok Build</a><a href="#vscode">VS Code &amp; Copilot</a><a href="#gemini">Gemini CLI</a><a href="#antigravity">Antigravity</a><a href="#grok">Grok &amp; Grok Bot</a><a href="#perplexity">Perplexity</a><a href="#other-apps">Other apps</a>
+                <a href="#claude">Claude</a><a href="#claude-code">Claude Code</a><a href="#chatgpt">ChatGPT</a><a href="#codex">Codex</a><a href="#cursor">Cursor / Grok Build</a><a href="#vscode">VS Code &amp; Copilot</a><a href="#gemini">Gemini CLI</a><a href="#antigravity">Antigravity</a><a href="#grok">Grok &amp; Grok Bot</a><a href="#perplexity">Perplexity</a><a href="#other-apps">Windsurf &amp; others</a>
             </nav>
             <p>Want your assistant to walk you through it? Copy the setup instructions and paste them into chat. It can guide you, but you still need to approve the connection and sign in.</p>
             <div class="setup-actions">
@@ -160,14 +160,14 @@
                 <button type="button" class="copy-button" data-copy="/plugin install guidelines-online --marketplace ebaqcompany/guidelines-online-plugin">Copy</button>
             </div>
             <p style="margin-top: 20px;">Then type /mcp to sign in. The plugin files are on <a href="https://github.com/ebaqcompany/guidelines-online-plugin">GitHub</a>.</p>
-            <h2 id="chatgpt" class="connector-heading"><img src="/mcp/docs/icons/openai-blossom-black.svg" width="29" height="29" alt="" aria-hidden="true"> ChatGPT</h2>
+            <h2 id="chatgpt" class="connector-heading"><img src="/mcp/docs/icons/chatgpt-black.svg" width="29" height="29" alt="" aria-hidden="true"> ChatGPT</h2>
             <p>If your ChatGPT plan and workspace support custom apps, connect manually:</p>
             <ol>
             <li>Turn on developer mode in Settings, Apps, Advanced settings.</li>
             <li>In Settings, Apps, choose Create app, paste the server URL above and choose OAuth.</li>
             <li>Sign in with Google and allow access.</li>
             </ol>
-            <h2 id="codex" class="connector-heading"><img src="/mcp/docs/icons/openai-blossom-black.svg" width="29" height="29" alt="" aria-hidden="true"> Codex</h2>
+            <h2 id="codex" class="connector-heading"><img src="/mcp/docs/icons/codex-black.svg" width="29" height="29" alt="" aria-hidden="true"> Codex</h2>
             <p>In the Codex CLI, run the two commands below. The second opens the browser to sign in. Restart or reopen Codex if the server doesn’t appear, and use <code>/mcp</code> to check the connection.</p>
             <pre><code>codex mcp add guidelines-online --url https://guidelines.online/mcp
 codex mcp login guidelines-online</code></pre>
@@ -204,7 +204,7 @@ codex mcp login guidelines-online</code></pre>
             </ul>
             <h2 id="perplexity" class="connector-heading"><svg viewBox="0 0 24 24" width="29" height="29" fill="currentColor" aria-hidden="true" focusable="false"><g fill-rule="evenodd"><path d="M19.785 0v7.272H22.5V17.62h-2.935V24l-7.037-6.194v6.145h-1.091v-6.152L4.392 24v-6.465H1.5V7.188h2.884V0l7.053 6.494V.19h1.09v6.49L19.786 0zm-7.257 9.044v7.319l5.946 5.234V14.44l-5.946-5.397zm-1.099-.08l-5.946 5.398v7.235l5.946-5.234V8.965zm8.136 7.58h1.844V8.349H13.46l6.105 5.54v2.655zm-8.982-8.28H2.59v8.195h1.8v-2.576l6.192-5.62zM5.475 2.476v4.71h5.115l-5.115-4.71zm13.219 0l-5.115 4.71h5.115v-4.71z"/></g></svg> Perplexity</h2>
             <p>On a plan that supports custom remote connectors, open <strong>Settings → Connectors → Custom connector → Remote</strong>. Name it Guidelines Online, paste the server URL, select <strong>OAuth</strong>, and sign in. Workspace admins may need to enable custom connectors. See <a href="https://www.perplexity.ai/changelog/what-we-shipped---march-13-2026">Perplexity’s remote connector guide</a>.</p>
-            <h2 id="other-apps" class="connector-heading"><svg viewBox="0 0 24 24" width="29" height="29" fill="currentColor" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3v4m8-4v4M6 7h12v3a6 6 0 0 1-12 0V7Zm6 9v5"/></g></svg> Windsurf and other MCP clients</h2>
+            <h2 id="other-apps" class="connector-heading"><img src="/mcp/docs/icons/windsurf-black.svg" width="29" height="29" alt="" aria-hidden="true"> Windsurf and other MCP clients</h2>
             <p>Use a client that supports remote Streamable HTTP and OAuth. Add <code>https://guidelines.online/mcp</code> as a remote server, then complete sign-in. Keep your existing servers and settings when merging config. If the client only supports local servers or legacy SSE, this URL won’t connect directly.</p>
             <p>To check the connection without changing anything, ask: &ldquo;List the Guidelines Online brand guides I can access. Do not change anything.&rdquo;</p>
             </div>
