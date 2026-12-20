@@ -1,0 +1,28 @@
+# Guidelines Online
+
+> Create and publish brand guidelines for logos, colors, typography, applications, and custom brand strategy. Use the guide as a source for creative work or connect it to an AI app.
+
+## Start here
+
+- [Website](https://www.guidelines.online/)
+- [Guide editor](https://app.guidelines.online/)
+- [MCP setup and tool reference](https://www.guidelines.online/mcp/docs)
+- [Public plugin package and on-brand skill](https://github.com/ebaqcompany/guidelines-online-plugin)
+- [Official MCP Registry entry](https://registry.modelcontextprotocol.io/v0.1/servers?search=online.guidelines%2Fguidelines-online)
+- [Published guides sitemap](https://guidelines.online/sitemap.xml)
+
+## Use a guide
+
+- Published guide: https://guidelines.online/{slug}
+- Markdown snapshot (DESIGN.md): https://guidelines.online/{slug}.md
+- Public read-only MCP for a published guide: https://guidelines.online/{slug}/mcp (no sign-in).
+- Account MCP: https://guidelines.online/mcp (Streamable HTTP; OAuth with Google sign-in). Choose read-only access unless you intend to change a guide.
+
+Read the selected guide before creating anything. Use its exact colors, logo variants, typography and voice. If several guides match, ask which one to use.
+
+## Editing and files
+
+- With account write access, MCP can create and edit guides you own, including palettes, typography, strategy sections, and vector logos. Authorized changes affect live guides immediately. Confirm destructive changes before executing them.
+- Strategy sections include positioning, audience, value proposition, key messages, archetypes and tone of voice. Sections can be reordered.
+- MCP logo uploads use SVG, or EPS, AI or PDF converted to SVG. PNG and JPEG are not accepted by the MCP logo upload tool. Upload applications and custom font files in the editor.
+- A DESIGN.md file is a snapshot, not a live connection. Use MCP for current guide data and authorized edits.
