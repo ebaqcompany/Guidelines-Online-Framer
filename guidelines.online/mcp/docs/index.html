@@ -3,14 +3,14 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>MCP Docs: use your brand guidelines in Claude, ChatGPT and Cursor | Guidelines.online</title>
-    <meta name="description" content="Connect guidelines.online to Claude, ChatGPT, Cursor and other MCP apps, so they read and update your brand guidelines.">
+    <title>MCP Setup: connect your brand guidelines to AI tools | Guidelines.online</title>
+    <meta name="description" content="Connect Guidelines Online to Claude, ChatGPT, Codex, Cursor, VS Code, Gemini CLI, Antigravity, Grok and Perplexity.">
 
 
 
     <meta property="og:type" content="website">
     <meta property="og:title" content="MCP Docs | Guidelines.online">
-    <meta property="og:description" content="Connect guidelines.online to Claude, ChatGPT, Cursor and other MCP apps, so they read and update your brand guidelines.">
+    <meta property="og:description" content="Connect Guidelines Online to Claude, ChatGPT, Codex, Cursor, VS Code, Gemini CLI, Antigravity, Grok and Perplexity.">
     <meta property="og:url" content="https://www.guidelines.online/mcp/docs">
     <meta property="og:site_name" content="Guidelines.online">
     <link rel="canonical" href="https://www.guidelines.online/mcp/docs">
@@ -93,6 +93,12 @@
         .tool-tag { display: inline-block; background: rgba(0, 175, 236, 0.1); color: rgb(0, 175, 236); padding: 2px 10px; border-radius: 99px; font-size: 0.75rem; font-weight: 500; text-transform: uppercase; letter-spacing: 0.05em; margin-left: 8px; white-space: nowrap; }
         .tool-tag-delete { background: rgba(229, 62, 62, 0.1); color: rgb(204, 41, 41); }
         @media (max-width: 900px) { .tool-list li { flex-direction: column; gap: 4px; } .tool-list code { width: auto; } .copy-field { padding-left: 14px; } }
+        .app-jump { display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0; }
+        .app-jump a { border: 1px solid #dedede; border-radius: 999px; color: #1e1e1e; padding: 4px 12px; font-size: .9rem; }
+        .app-jump a:focus-visible, .copy-button:focus-visible { outline: 2px solid #007dab; outline-offset: 3px; }
+        .setup-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; margin: 12px 0 22px; }
+        .article-content [id] { scroll-margin-top: 110px; }
+        .article-content pre { overflow-x: auto; }
         .connector-heading { display: flex; align-items: center; gap: 12px; }
         .connector-heading svg { display: block; flex: 0 0 auto; }
         .connector-install { display: inline-flex; align-items: center; gap: 9px; padding: 9px 18px; min-height: 44px; border-radius: 999px; background: #1e1e1e; color: #fff; font-size: .95rem; font-weight: 500; line-height: 1.25; }
@@ -123,7 +129,7 @@
         </nav>
 
         <header class="article-header">
-            <h1 class="article-title">Use your brand guidelines in Claude, ChatGPT and Cursor</h1>
+            <h1 class="article-title">Connect your brand guidelines to your AI tools</h1>
             <p class="article-excerpt">Connect guidelines.online to your AI app. It reads your logos, colors, typography and brand strategy before it designs or writes anything, and it can update your guides for you. Changes are published to your live guide right away.</p>
             <div class="copy-field">
                 <code id="server-url">https://guidelines.online/mcp</code>
@@ -132,25 +138,42 @@
         </header>
 
         <div class="article-content">
+            <h2 id="setup">Choose your app</h2>
+            <p>Use the server URL above with <strong>Streamable HTTP</strong> (sometimes called Remote HTTPS) and <strong>OAuth</strong>. Sign in with Google when prompted. Choose read-only access if you only want the AI to use your guide. Write access can change or delete live content.</p>
+            <nav class="app-jump" aria-label="Jump to app setup">
+                <a href="#claude">Claude</a><a href="#claude-code">Claude Code</a><a href="#chatgpt">ChatGPT</a><a href="#codex">Codex</a><a href="#cursor">Cursor</a><a href="#vscode">VS Code &amp; Copilot</a><a href="#gemini">Gemini CLI</a><a href="#antigravity">Antigravity</a><a href="#grok">Grok</a><a href="#perplexity">Perplexity</a><a href="#other-apps">Other apps</a>
+            </nav>
+            <p>Want your assistant to walk you through it? Copy the setup instructions and paste them into chat. It can guide you, but you still need to approve the connection and sign in.</p>
+            <div class="setup-actions">
+                <button type="button" class="copy-button" data-copy-target="app-setup" data-copy-label="Copy setup for my AI">Copy setup for my AI</button>
+                <a href="https://registry.modelcontextprotocol.io/v0.1/servers?search=online.guidelines%2Fguidelines-online">View MCP Registry entry</a>
+            </div>
+            <div id="app-setup">
             <h2 id="claude" class="connector-heading"><svg viewBox="0 0 24 24" width="29" height="29" fill="currentColor" aria-hidden="true" focusable="false"><path d="m4.7144 15.9555 4.7174-2.6471.079-.2307-.079-.1275h-.2307l-.7893-.0486-2.6956-.0729-2.3375-.0971-2.2646-.1214-.5707-.1215-.5343-.7042.0546-.3522.4797-.3218.686.0608 1.5179.1032 2.2767.1578 1.6514.0972 2.4468.255h.3886l.0546-.1579-.1336-.0971-.1032-.0972L6.973 9.8356l-2.55-1.6879-1.3356-.9714-.7225-.4918-.3643-.4614-.1578-1.0078.6557-.7225.8803.0607.2246.0607.8925.686 1.9064 1.4754 2.4893 1.8336.3643.3035.1457-.1032.0182-.0728-.164-.2733-1.3539-2.4467-1.445-2.4893-.6435-1.032-.17-.6194c-.0607-.255-.1032-.4674-.1032-.7285L6.287.1335 6.6997 0l.9957.1336.419.3642.6192 1.4147 1.0018 2.2282 1.5543 3.0296.4553.8985.2429.8318.091.255h.1579v-.1457l.1275-1.706.2368-2.0947.2307-2.6957.0789-.7589.3764-.9107.7468-.4918.5828.2793.4797.686-.0668.4433-.2853 1.8517-.5586 2.9021-.3643 1.9429h.2125l.2429-.2429.9835-1.3053 1.6514-2.0643.7286-.8196.85-.9046.5464-.4311h1.0321l.759 1.1293-.34 1.1657-1.0625 1.3478-.8804 1.1414-1.2628 1.7-.7893 1.36.0729.1093.1882-.0183 2.8535-.607 1.5421-.2794 1.8396-.3157.8318.3886.091.3946-.3278.8075-1.967.4857-2.3072.4614-3.4364.8136-.0425.0304.0486.0607 1.5482.1457.6618.0364h1.621l3.0175.2247.7892.522.4736.6376-.079.4857-1.2142.6193-1.6393-.3886-3.825-.9107-1.3113-.3279h-.1822v.1093l1.0929 1.0686 2.0035 1.8092 2.5075 2.3314.1275.5768-.3218.4554-.34-.0486-2.2039-1.6575-.85-.7468-1.9246-1.621h-.1275v.17l.4432.6496 2.3436 3.5214.1214 1.0807-.17.3521-.6071.2125-.6679-.1214-1.3721-1.9246L14.38 17.959l-1.1414-1.9428-.1397.079-.674 7.2552-.3156.3703-.7286.2793-.6071-.4614-.3218-.7468.3218-1.4753.3886-1.9246.3157-1.53.2853-1.9004.17-.6314-.0121-.0425-.1397.0182-1.4328 1.9672-2.1796 2.9446-1.7243 1.8456-.4128.164-.7164-.3704.0667-.6618.4008-.5889 2.386-3.0357 1.4389-1.882.929-1.0868-.0062-.1579h-.0546l-6.3385 4.1164-1.1293.1457-.4857-.4554.0608-.7467.2307-.2429 1.9064-1.3114Z"/></svg> Claude</h2>
             <p>Add Guidelines Online directly from the Claude Directory. Click Connect in Claude, then sign in to Guidelines Online and choose what to allow.</p>
             <p><a class="connector-install" href="https://claude.ai/directory/guidelines-online">Add to Claude <span aria-hidden="true">↗</span></a></p>
             <p>Then ask, for example, "Using my guidelines.online brand guide, write a launch post in our tone of voice."</p>
             <h2 id="claude-code">Claude Code plugin</h2>
-            <p>The plugin adds the guidelines.online connection and the on-brand skill. Before Claude Code designs or writes anything, the skill reads your guide, uses your exact colors, fonts, logos and tone of voice, and checks the colors before it hands the work over. Run this in Claude Code:</p>
+            <p>The plugin adds the guidelines.online connection and the on-brand skill. Before Claude Code designs or writes anything, the skill reads your guide, uses your exact colors, fonts, logos and tone of voice, and checks the colors before it hands the work over. First register the marketplace with <code>/plugin marketplace add ebaqcompany/guidelines-online-plugin</code>, then run:</p>
             <div class="copy-field">
                 <code>/plugin install guidelines-online --marketplace ebaqcompany/guidelines-online-plugin</code>
                 <button type="button" class="copy-button" data-copy="/plugin install guidelines-online --marketplace ebaqcompany/guidelines-online-plugin">Copy</button>
             </div>
             <p style="margin-top: 20px;">Then type /mcp to sign in. The plugin files are on <a href="https://github.com/ebaqcompany/guidelines-online-plugin">GitHub</a>.</p>
             <h2 id="chatgpt">ChatGPT</h2>
+            <p>If your ChatGPT plan and workspace support custom apps, connect manually:</p>
             <ol>
             <li>Turn on developer mode in Settings, Apps, Advanced settings.</li>
             <li>In Settings, Apps, choose Create app, paste the server URL above and choose OAuth.</li>
             <li>Sign in with Google and allow access.</li>
             </ol>
-            <h2 id="cursor">Cursor, VS Code and other MCP apps</h2>
-            <p>In Cursor, open Settings, then MCP (Tools &amp; Integrations), choose Add a custom MCP server and paste this into mcp.json. For one project only, put it in .cursor/mcp.json in the project instead:</p>
+            <h2 id="codex">Codex</h2>
+            <p>In the Codex CLI, run the two commands below. The second opens the browser to sign in. Restart or reopen Codex if the server doesn’t appear, and use <code>/mcp</code> to check the connection.</p>
+            <pre><code>codex mcp add guidelines-online --url https://guidelines.online/mcp
+codex mcp login guidelines-online</code></pre>
+            <p>See <a href="https://developers.openai.com/codex/mcp">Codex MCP setup</a>.</p>
+            <h2 id="cursor">Cursor</h2>
+            <p>Open <strong>Cursor Settings → MCP (Tools &amp; Integrations)</strong> and add a custom MCP server. Merge this entry into your MCP config. For one project, use <code>.cursor/mcp.json</code>.</p>
 <pre><code>{
   "mcpServers": {
     "guidelines-online": {
@@ -158,8 +181,31 @@
     }
   }
 }</code></pre>
-            <p>Cursor shows "Needs login" next to the server: click it to sign in with Google in your browser.</p>
-            <p>Claude Code without the plugin: run <code>claude mcp add --transport http guidelines-online https://guidelines.online/mcp</code>, then type /mcp to sign in. VS Code, Windsurf and other apps: add https://guidelines.online/mcp as a remote HTTP MCP server; sign-in opens in your browser.</p>
+            <p>Click <strong>Needs login</strong> next to the server to sign in.</p>
+            <h2 id="vscode">VS Code &amp; GitHub Copilot</h2>
+            <p><a class="connector-install" href="vscode:mcp/install?%7B%22name%22%3A%22guidelines-online%22%2C%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Fguidelines.online%2Fmcp%22%7D">Open in VS Code <span aria-hidden="true">↗</span></a></p>
+            <p>Review the configuration, install, and sign in when prompted. Or run <strong>MCP: Add Server</strong> from the VS Code command palette, choose <strong>HTTP</strong>, and enter the server URL. For the separate GitHub Copilot CLI, run:</p>
+            <pre><code>copilot mcp add --transport http guidelines-online https://guidelines.online/mcp</code></pre>
+            <p>See <a href="https://code.visualstudio.com/api/extension-guides/ai/mcp">VS Code MCP setup</a> or <a href="https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/add-mcp-servers">Copilot CLI setup</a>.</p>
+            <h2 id="gemini">Gemini CLI</h2>
+            <p>Install the Guidelines Online extension from GitHub, restart Gemini CLI, then type <code>/mcp auth guidelines-online</code> if it asks you to sign in.</p>
+            <pre><code>gemini extensions install https://github.com/ebaqcompany/guidelines-online-plugin</code></pre>
+            <p>For the connector without the extension, use <code>gemini mcp add --transport http guidelines-online https://guidelines.online/mcp</code> instead. These steps are for <a href="https://geminicli.com/docs/tools/mcp-server/">Gemini CLI</a>, not the Gemini website or mobile app.</p>
+            <h2 id="antigravity">Google Antigravity</h2>
+            <p>In the app, open <strong>Plugins → Installed → MCP Servers → Add MCP Server (+) → Custom</strong>. Paste the server URL, leave the OAuth client on <strong>Automatic</strong>, add the server, then select <strong>Authenticate</strong>. If MCP Servers is hidden, switch the interface layout to Software Engineering. See <a href="https://antigravity.google/docs/mcp/">Antigravity’s setup guide</a> for the IDE and CLI.</p>
+            <h2 id="grok">Grok, Grok Bot &amp; Grok Build</h2>
+            <ul>
+                <li><strong>Grok:</strong> If custom connectors are enabled for your account, open <a href="https://grok.com/connectors">Connectors</a>, choose <strong>New Connector → Custom</strong>, paste the URL and sign in.</li>
+                <li><strong>Grok Bot:</strong> In the desktop app, open <strong>Connect apps → Add a custom connector</strong>. Choose <strong>Remote HTTPS</strong>, paste the URL and authenticate when prompted. See <a href="https://docs.grok.com/grok-bot/computer-and-apps">Grok Bot setup</a>.</li>
+                <li><strong>Grok Build:</strong> Run the command below and follow the browser sign-in on first use. See <a href="https://docs.grok.com/build/features/mcp-servers">Grok Build MCP setup</a>.</li>
+            </ul>
+            <pre><code>grok mcp add --transport http guidelines-online https://guidelines.online/mcp</code></pre>
+            <h2 id="perplexity">Perplexity</h2>
+            <p>On a plan that supports custom remote connectors, open <strong>Settings → Connectors → Custom connector → Remote</strong>. Name it Guidelines Online, paste the server URL, select <strong>OAuth</strong>, and sign in. Workspace admins may need to enable custom connectors. See <a href="https://www.perplexity.ai/changelog/what-we-shipped---march-13-2026">Perplexity’s remote connector guide</a>.</p>
+            <h2 id="other-apps">Windsurf and other MCP clients</h2>
+            <p>Use a client that supports remote Streamable HTTP and OAuth. Add <code>https://guidelines.online/mcp</code> as a remote server, then complete sign-in. Keep your existing servers and settings when merging config. If the client only supports local servers or legacy SSE, this URL won’t connect directly.</p>
+            <p>To check the connection without changing anything, ask: &ldquo;List the Guidelines Online brand guides I can access. Do not change anything.&rdquo;</p>
+            </div>
             <h2 id="what-it-can-do">What it can do</h2>
             <p>The connector has 19 tools. It reads your guides, and it can also create, edit, rename, move and delete them, and upload, recolor and delete their logos. Every change is published to your live guide page right away. It only works on guides in your own account. It does not send emails or messages, make payments or change who can access your account or your guides.</p>
             <h3 id="tools-read">Reads only (7)</h3>
@@ -215,10 +261,22 @@
         </footer>
     </div>
     <script>
-        document.querySelectorAll('[data-copy]').forEach(function (button) {
-            button.addEventListener('click', function () {
-                var done = function () { button.textContent = 'Copied'; setTimeout(function () { button.textContent = 'Copy'; }, 1500); };
-                if (navigator.clipboard) navigator.clipboard.writeText(button.getAttribute('data-copy')).then(done, done); else done();
+        document.querySelectorAll('[data-copy], [data-copy-target]').forEach(function (button) {
+            var label = button.getAttribute('data-copy-label') || 'Copy';
+            var reset;
+            button.addEventListener('click', async function () {
+                var target = document.getElementById(button.getAttribute('data-copy-target') || '');
+                var value = target
+                    ? 'Help me connect Guidelines Online to the MCP client I am using. If you cannot tell which client it is, ask me. Use the relevant section below. Do not overwrite existing settings, ask me to paste credentials, or enable write access without my approval.\n\nServer: https://guidelines.online/mcp\nTransport: Streamable HTTP\nAuthentication: OAuth\n\n' + target.innerText.trim()
+                    : button.getAttribute('data-copy');
+                clearTimeout(reset);
+                try {
+                    await navigator.clipboard.writeText(value);
+                    button.textContent = 'Copied';
+                } catch (error) {
+                    button.textContent = 'Select text to copy';
+                }
+                reset = setTimeout(function () { button.textContent = label; }, 1800);
             });
         });
     </script>
