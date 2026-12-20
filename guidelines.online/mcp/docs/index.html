@@ -240,7 +240,7 @@ openclaw mcp doctor guidelines-online --probe</code></pre>
             <ul class="tool-list">
                 <li><code>list_brand_guides</code><span>Lists the guides in your account, with each guide&#x27;s link and public page.</span></li>
                 <li><code>get_brand_guidelines</code><span>Reads a whole guide as DESIGN.md, the same file as the guide&#x27;s .md export.</span></li>
-                <li><code>get_brand_assets</code><span>Logos with download links, colors, typefaces and every brand strategy block as data.</span></li>
+                <li><code>get_brand_assets</code><span>Logos with download links, colors, typefaces and every brand strategy block as data. It also returns the same plain text as Copy brand strategy, plus the enabled block list for safe reordering.</span></li>
                 <li><code>get_logo</code><span>Picks the approved logo version for a background color, with a download link.</span></li>
                 <li><code>get_logo_section</code><span>Shows a guide&#x27;s logo section: each logo, its color versions and how they are shown, with suggestions for what is missing.</span></li>
                 <li><code>check_colors</code><span>Checks colors against the brand palette (CIEDE2000).</span></li>
@@ -254,7 +254,7 @@ openclaw mcp doctor guidelines-online --probe</code></pre>
                 <li><code>create_brand_guide</code><span>Creates and publishes a new guide with a company name and a free link. <span class="tool-tag">Changes your guide</span></span></li>
                 <li><code>update_brand_colors</code><span>Replaces a guide&#x27;s color palette. Colors left out are removed. <span class="tool-tag">Changes your guide</span></span></li>
                 <li><code>update_typography</code><span>Sets a guide&#x27;s typefaces. Typefaces left out are removed. <span class="tool-tag">Changes your guide</span></span></li>
-                <li><code>update_brand_strategy</code><span>Sets the brand strategy blocks: purpose, vision, mission, positioning, tagline, slogans, values, target audiences, value proposition, key messages, archetypes, personality and tone of voice, and their order on the page. <span class="tool-tag">Changes your guide</span></span></li>
+                <li><code>update_brand_strategy</code><span>Sets the brand strategy blocks: purpose, vision, mission, positioning, tagline, slogans, values, target audiences, value proposition, key messages, archetypes, personality and tone of voice, and their order on the page. Supports statement emphasis and italics, and one to four columns for Values, Messaging and Campaign Slogans. <span class="tool-tag">Changes your guide</span></span></li>
                 <li><code>rename_brand_guide</code><span>Changes a guide&#x27;s company name. The link stays the same. <span class="tool-tag">Changes your guide</span></span></li>
                 <li><code>change_guide_link</code><span>Moves a guide to a new free link. The old link stops working. <span class="tool-tag">Changes your guide</span></span></li>
                 <li><code>upload_logo</code><span>Uploads a vector logo (SVG, or EPS, AI or PDF converted to SVG), or replaces the file already there. PNG and JPEG are refused. <span class="tool-tag">Changes your guide</span></span></li>
