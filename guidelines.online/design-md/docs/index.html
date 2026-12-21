@@ -21,16 +21,7 @@
         a { color: rgb(0, 175, 236); text-decoration: none; }
         a:hover { text-decoration: underline; }
         img { max-width: 100%; height: auto; }
-        .navbar-wrapper { position: fixed; top: 20px; left: 50%; transform: translateX(-50%); z-index: 1000; width: auto; }
-        .navbar { background: white; border: 1px solid rgb(230, 230, 230); border-radius: 99px; padding: 12px 12px 12px 24px; display: flex; align-items: center; gap: 40px; }
-        .navbar-logo { display: grid; place-items: center; flex: 0 0 44px; width: 44px; height: 44px; border-radius: 10px; }
-        .navbar-logo img { display: block; width: 34px; height: 34px; max-width: none; object-fit: contain; }
-        .navbar-logo:focus-visible { outline: 2px solid #008cc8; outline-offset: 3px; }
-        .navbar-links { display: flex; align-items: center; gap: 40px; }
-        .navbar-links a { font-size: 20px; color: rgb(30, 30, 30); transition: opacity 0.2s; font-weight: 400; }
-        .navbar-links a:hover { opacity: 0.7; text-decoration: none; }
-        .navbar-cta { background: rgb(0, 175, 236); color: white !important; padding: 15px 30px; border-radius: 99px; font-size: 22px; font-weight: 400; line-height: 30px; transition: opacity 0.2s; white-space: nowrap; }
-        .navbar-cta:hover { opacity: 0.9; text-decoration: none; }
+
         .page-content { padding-top: 100px; }
         .article-container { background: white; border: 1px solid #e6e6e6; border-radius: 20px; margin: 40px; padding: 60px; max-width: 900px; margin-left: auto; margin-right: auto; }
         .breadcrumb { display: flex; align-items: center; gap: 8px; font-size: 0.875rem; color: rgba(30, 30, 30, 0.6); margin-bottom: 32px; }
@@ -61,8 +52,8 @@
         .footer-links a { color: rgb(30, 30, 30); font-size: 16px; transition: opacity 0.2s; }
         .footer-links a:hover { opacity: 0.7; text-decoration: none; }
         .footer-copyright { color: rgba(30, 30, 30, 0.5); font-size: 14px; }
-        @media (max-width: 1100px) { .navbar-wrapper { width: calc(100% - 40px); left: 20px; transform: none; } .navbar { width: 100%; justify-content: space-between; } }
-        @media (max-width: 900px) { .navbar-links { display: none; } .navbar { padding: 12px 12px 12px 20px; } .article-container { margin: 20px; padding: 32px 24px; } .article-title { font-size: 2rem; } .footer { padding: 40px 20px; } }
+
+        @media (max-width: 900px) { .article-container { margin: 20px; padding: 32px 24px; } .article-title { font-size: 2rem; } .footer { padding: 40px 20px; } }
         .copy-field { display: flex; align-items: center; gap: 12px; background: #f5f5f5; border: 1px solid #e6e6e6; border-radius: 12px; padding: 10px 10px 10px 20px; margin-top: 28px; }
         .copy-field code { flex: 1; font-family: 'SF Mono', Monaco, monospace; font-size: 1rem; overflow-wrap: anywhere; }
         .copy-button { flex-shrink: 0; background: rgb(0, 175, 236); color: white; border: none; border-radius: 99px; padding: 8px 18px; font: inherit; font-size: 0.95rem; cursor: pointer; transition: opacity 0.2s; }
@@ -90,13 +81,15 @@
         .prompt { white-space: pre-wrap; overflow-wrap: anywhere; }
         .copy-status { margin-left: 12px; color: #444; font-size: .9rem; }
         .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; margin-top: 14px; }
-        @media (max-width: 430px) { .navbar { gap: 14px; } .navbar-cta { font-size: 17px; padding: 8px 19px; } .copy-field { padding-left: 12px; } .copy-field code { font-size: .85rem; } }
+        @media (max-width: 430px) { .copy-field { padding-left: 12px; } .copy-field code { font-size: .85rem; } }
     </style>
 <link rel="icon" href="/mcp/directory/guidelines-online-icon-cyan.png" type="image/png" sizes="387x387"><link rel="shortcut icon" href="/favicon.ico"><link rel="apple-touch-icon" href="/mcp/directory/guidelines-online-icon-cyan.png"><link rel="stylesheet" href="/js/analytics-consent.css">
 <script defer src="/js/analytics-consent.js" data-public-page="/design-md/docs"></script>
 <link rel="stylesheet" href="/js/site-footer.css">
+<link rel="stylesheet" href="/js/site-nav.css">
 </head>
 <body>
+<!-- GO_SITE_NAV:START -->
     <div class="navbar-wrapper">
         <nav class="navbar">
             <a href="/" class="navbar-logo" aria-label="Guidelines Online home"><img src="/framerusercontent.com/images/INI000emkqVqonNDvwgcop2Bpo8.png" width="34" height="34" alt=""></a>
@@ -109,6 +102,7 @@
             <a href="https://app.guidelines.online/" class="navbar-cta" target="_blank" rel="noopener">Launch App</a>
         </nav>
     </div>
+<!-- GO_SITE_NAV:END -->
 
     <main class="page-content">
     <article class="article-container">
@@ -222,26 +216,20 @@ https://guidelines.online/your-brand.md</code></pre>
         <!-- GO_SITE_FOOTER:START -->
 <footer class="go-site-footer">
     <div class="go-site-footer__inner">
-        <div class="go-site-footer__main">
-            <a class="go-site-footer__brand" href="/" aria-label="Guidelines Online home">
-                <img src="/framerusercontent.com/images/CLSoe4YF8B6FgXmFjLcXJPxNSf0.svg" alt="" width="164" height="42">
-            </a>
-            <nav class="go-site-footer__links" aria-label="Footer resources">
-                <a href="/design-md/docs">DESIGN.md Docs</a>
-                <a href="/mcp/docs">MCP Docs</a>
-                <a href="/free-tools">Free Tools</a>
-                <a href="/blog/">Blog</a>
-            </nav>
-        </div>
-        <div class="go-site-footer__bottom">
-            <p>&copy; 2026 Guidelines Online</p>
-            <nav class="go-site-footer__links" aria-label="Footer legal">
-                <a href="/terms">Terms of Use</a>
-                <a href="/privacy">Privacy Policy</a>
-            </nav>
-            <div class="go-site-footer__preferences" data-go-analytics-slot></div>
-        </div>
+        <a class="go-site-footer__brand" href="/" aria-label="Guidelines Online home">
+            <img src="/framerusercontent.com/images/WBq3XHiwxHBndfcmO3vpZRHf1k.svg" alt="" width="204" height="150">
+        </a>
+        <nav class="go-site-footer__links" aria-label="Footer">
+            <a href="/terms">Terms of Use</a>
+            <a href="/privacy">Privacy Policy</a>
+            <a href="/mcp/docs">MCP Docs</a>
+            <a href="/design-md/docs">DESIGN.md Docs</a>
+            <a href="/free-tools">Free Tools</a>
+            <a href="/blog/">Blog</a>
+        </nav>
+        <p class="go-site-footer__copyright">&copy;2025 Copyright Guidelines.Online</p>
     </div>
+    <div class="go-site-footer__preferences" data-go-analytics-slot></div>
 </footer>
 <!-- GO_SITE_FOOTER:END -->
     <script>

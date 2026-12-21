@@ -55,3 +55,9 @@ The footer is present in the initial HTML (no fetch or client rendering). The ho
 legacy Framer footer stays hidden outside the common landmark, including after hydration.
 Keep each page's analytics script and canonical `data-public-page`; the consent button
 mounts in `data-go-analytics-slot` beneath the resource links.
+
+## Shared inner-page navigation
+
+Edit `site-src/nav.html` and `guidelines.online/js/site-nav.css`. Run
+`python3 scripts/sync-site-nav.py` to regenerate the navbar in static inner pages.
+The blog builder reads the same template. The homepage keeps its own header.

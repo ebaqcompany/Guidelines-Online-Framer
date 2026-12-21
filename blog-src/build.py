@@ -3,6 +3,7 @@ Source format: front matter between --- lines (key: value), body HTML, optional 
 Shortcodes in body: [fig name | caption], [cta], [cta title | text]. h2s get ids and a table of contents automatically."""
 import html, json, os, re, sys
 from datetime import date
+from pathlib import Path
 from PIL import Image
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -122,8 +123,7 @@ def fmt_date(d):
 POST_CSS = open(os.path.join(HERE, "post_styles.html"), encoding="utf-8").read()
 EXTRA_CSS = """
     <style>
-        .navbar-logo { flex-shrink: 0; }
-        .navbar-logo img { width: 200px; height: 51px; flex-shrink: 0; }
+
         .post-cover { margin: 0 0 40px; border-radius: 16px; overflow: hidden; border: 1px solid #e6e6e6; }
         .post-cover img { display: block; width: 100%; height: auto; }
         .post-byline { color: rgba(30, 30, 30, 0.6); font-size: 0.95rem; margin-top: 16px; }
@@ -158,18 +158,7 @@ EXTRA_CSS = """
         @media (max-width: 900px) { .related { margin: 0 20px 20px; } .related-grid { grid-template-columns: 1fr; } .article-content p, .article-content li { font-size: 1.05rem; } .article-content h2 { font-size: 1.6rem; } }
     </style>"""
 
-NAV = """    <div class="navbar-wrapper">
-        <nav class="navbar">
-            <a href="/" class="navbar-logo"><img src="/framerusercontent.com/images/CLSoe4YF8B6FgXmFjLcXJPxNSf0.svg" alt="Guidelines.online" width="200" height="51"></a>
-            <div class="navbar-links">
-                <a href="/#about">About</a>
-                <a href="/blog/">Blog</a>
-                <a href="/#pricing">Pricing</a>
-                <a href="/#showcase">Showcase</a>
-            </div>
-            <a href="https://app.guidelines.online/" class="navbar-cta" target="_blank" rel="noopener">Launch App</a>
-        </nav>
-    </div>"""
+NAV = (Path(__file__).resolve().parents[1] / 'site-src/nav.html').read_text(encoding='utf-8').strip()
 
 FOOTER = open(os.path.join(ROOT, "site-src", "footer.html"), encoding="utf-8").read().strip()
 
@@ -249,6 +238,7 @@ def build_post(p, posts):
     <link rel="stylesheet" href="/js/analytics-consent.css">
     <link rel="stylesheet" href="/js/site-footer.css">
     <script defer src="/js/analytics-consent.js" data-public-page="/blog/{slug}"></script>
+    <link rel="stylesheet" href="/js/site-nav.css">
 </head>
 <body>
 {NAV}
@@ -352,6 +342,7 @@ def build_index(order, posts):
     <link rel="stylesheet" href="/js/site-footer.css">
     <script defer src="/js/analytics-consent.js" data-public-page="/blog/"></script>
     <style>.blog-card a {{ color: inherit; display: block; }} .blog-card a:hover {{ text-decoration: none; }} .blog-card-image {{ background: #fff; border-bottom: 1px solid #e6e6e6; }} @media (max-width: 900px) {{ .blog-grid {{ grid-template-columns: 1fr; }} }}</style>
+    <link rel="stylesheet" href="/js/site-nav.css">
 </head>
 <body>
 {NAV}

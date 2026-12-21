@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Free Tools for Brand Designers | Guidelines Online</title>
-    <meta name="description" content="Turn your Figma frames or Illustrator artboards into shareable online brand guidelines. Explore the upcoming free Guidelines Online plugins.">
+    <meta name="description" content="Turn your Figma frames or Illustrator artboards into shareable online brand guidelines. Explore free tools for building and handing off brand identities.">
     <meta property="og:type" content="website">
     <meta property="og:title" content="Free Tools for Brand Designers | Guidelines Online">
     <meta property="og:description" content="Publish brand guidelines from the design tools you already use.">
@@ -23,64 +23,54 @@
         h1, h2, p { margin: 0; }
         a { color: inherit; }
         a:focus-visible, button:focus-visible { outline: 2px solid #007ead; outline-offset: 4px; }
-        .skip-link { position: absolute; top: 10px; left: 10px; z-index: 2; padding: 10px 16px; background: white; transform: translateY(-150%); }
+        .skip-link { position: absolute; top: 10px; left: 10px; z-index: 1001; padding: 10px 16px; background: white; transform: translateY(-150%); }
         .skip-link:focus { transform: translateY(0); }
-        .tools-navbar { max-width: 100%; width: max-content; margin: 24px auto 0; display: flex; align-items: center; gap: 30px; padding: 10px 11px 10px 19px; border: 1px solid #e6e6e6; border-radius: 100px; background: white; }
-        .tools-navbar a { text-decoration: none; }
-        .tools-navbar nav { display: flex; gap: 26px; }
-        .tools-navbar nav a:hover { text-decoration: underline; text-underline-offset: 3px; }
-        .tools-navbar nav a[aria-current] { font-weight: 600; }
-        .tools-navbar .home-link { display: block; flex: none; line-height: 0; }
-        .tools-navbar img { width: 34px; height: 34px; border-radius: 6px; }
-        .tools-navbar .launch { background: var(--cyan); color: #10262e; border-radius: 40px; padding: 12px 20px; font-weight: 600; white-space: nowrap; }
-        .tools-navbar .launch:hover { background: #35bdef; }
         .tools-page { width: min(1100px, calc(100% - 56px)); margin: 0 auto; }
-        .tools-hero { padding: clamp(56px, 8vw, 102px) 0 40px; }
+        .tools-hero { padding: clamp(132px, 12vw, 172px) 0 40px; text-align: center; }
         .tools-hero h1 { font-size: clamp(42px, 7vw, 84px); font-weight: 500; letter-spacing: -.065em; line-height: .98; margin-bottom: 18px; }
-        .tools-hero p { color: var(--muted); font-size: clamp(17px, 2vw, 23px); line-height: 1.5; max-width: 38ch; }
+        .tools-hero p { color: var(--muted); font-size: clamp(17px, 2vw, 23px); line-height: 1.5; max-width: 38ch; margin-inline: auto; }
         .plugin-list { display: grid; gap: 16px; }
-        .plugin-card { padding: clamp(22px, 4vw, 42px); background: white; border: 1px solid var(--line); border-radius: 20px; min-width: 0; }
-        .plugin-card--figma { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.18fr); gap: clamp(22px, 4vw, 42px); align-items: center; }
-        .plugin-caption { color: #555; font-size: 14px; line-height: 1.4; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 12px; }
+        .plugin-card { padding: clamp(22px, 4vw, 42px); background: white; border: 1px solid var(--line); border-radius: 20px; min-width: 0; text-align: center; }
+        .plugin-card--preview { display: grid; gap: clamp(22px, 4vw, 36px); justify-items: center; }
+        .plugin-caption { color: #555; font-size: 14px; line-height: 1.4; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; margin-bottom: 12px; }
         .plugin-status { background: #edf6f9; color: #245669; border: 1px solid #d5e9f1; border-radius: 100px; padding: 3px 10px; font-size: 13px; font-weight: 600; }
         .plugin-card h2 { font-size: clamp(26px, 4vw, 40px); font-weight: 500; letter-spacing: -.04em; line-height: 1.08; margin-bottom: 14px; }
-        .plugin-card p:not(.plugin-caption) { color: var(--muted); font-size: 16px; line-height: 1.58; max-width: 65ch; }
+        .plugin-card p:not(.plugin-caption) { color: var(--muted); font-size: 16px; line-height: 1.58; max-width: 65ch; margin-inline: auto; }
         .plugin-card p + p { margin-top: 12px; }
         .plugin-card .plugin-action { display: inline-block; margin-top: 19px; border: 1px solid #d8d8d8; border-radius: 100px; padding: 9px 15px; text-decoration: none; font: inherit; font-size: 14px; line-height: 1.4; }
         .plugin-card .plugin-action:disabled { color: #5c5c5c; background: #f0f0f0; cursor: not-allowed; opacity: 1; }
-        .plugin-card a.plugin-action { color: #0b2c38; background: var(--cyan); border-color: var(--cyan); font-weight: 600; }
-        .plugin-preview { width: 100%; height: auto; display: block; border-radius: 10px; border: 1px solid #242424; }
+        .plugin-card .navbar-cta { display: inline-block; margin-top: 19px; text-decoration: none; }
+        .plugin-preview { width: min(100%, 760px); height: auto; display: block; border-radius: 10px; border: 1px solid #242424; }
         @media (max-width: 780px) {
-            .plugin-card--figma { grid-template-columns: minmax(0, 1fr); }
             .tools-page { width: calc(100% - 32px); }
-        }
-        @media (max-width: 560px) {
-            .tools-navbar { justify-content: space-between; width: calc(100% - 32px); gap: 12px; margin-top: 16px; padding-left: 13px; }
-            .tools-navbar nav a:not([aria-current]) { display: none; }
-            .tools-navbar nav { gap: 0; }
-            .tools-navbar .launch { padding: 9px 15px; font-size: 14px; }
         }
     </style>
     <script defer src="/js/analytics-consent.js" data-public-page="/free-tools"></script>
+<link rel="stylesheet" href="/js/site-nav.css">
 </head>
 <body>
     <a href="#main" class="skip-link">Skip to content</a>
-    <header class="tools-navbar">
-        <a href="/" class="home-link" aria-label="Guidelines Online home"><img src="/mcp/directory/guidelines-online-icon-cyan.png" width="34" height="34" alt=""></a>
-        <nav aria-label="Main navigation">
-            <a href="/#about">About</a>
-            <a href="/#showcase">Showcase</a>
-            <a href="/free-tools" aria-current="page">Free Tools</a>
+<!-- GO_SITE_NAV:START -->
+    <div class="navbar-wrapper">
+        <nav class="navbar">
+            <a href="/" class="navbar-logo" aria-label="Guidelines Online home"><img src="/framerusercontent.com/images/INI000emkqVqonNDvwgcop2Bpo8.png" width="34" height="34" alt=""></a>
+            <div class="navbar-links">
+                <a href="/#about">About</a>
+                <a href="/blog/">Blog</a>
+                <a href="/#pricing">Pricing</a>
+                <a href="/#showcase">Showcase</a>
+            </div>
+            <a href="https://app.guidelines.online/" class="navbar-cta" target="_blank" rel="noopener">Launch App</a>
         </nav>
-        <a href="https://app.guidelines.online/" class="launch">Launch App</a>
-    </header>
+    </div>
+<!-- GO_SITE_NAV:END -->
     <main id="main" class="tools-page">
         <header class="tools-hero">
             <h1>Free Tools</h1>
             <p>Turn the brand work you already do into online guidelines you can share.</p>
         </header>
         <section class="plugin-list" aria-label="Guidelines Online plugins">
-            <article id="figma-plugin" class="plugin-card plugin-card--figma" aria-labelledby="figma-title">
+            <article id="figma-plugin" class="plugin-card plugin-card--preview" aria-labelledby="figma-title">
                 <div>
                     <p class="plugin-caption">Free plugin <span id="figma-status" class="plugin-status">Coming soon</span></p>
                     <h2 id="figma-title">Guidelines Online for Figma</h2>
@@ -89,6 +79,15 @@
                     <button id="figma-plugin-link" class="plugin-action" type="button" disabled>View Figma plugin · Coming soon</button>
                 </div>
                 <img class="plugin-preview" src="/free-tools/figma-plugin-preview.webp" width="1920" height="1080" alt="Figma and Guidelines Online logos above a preview of the Spark 3X Media brand project in Figma and its published guidelines">
+            </article>
+            <article id="logo-packer" class="plugin-card plugin-card--preview" aria-labelledby="logo-packer-title">
+                <div>
+                    <p class="plugin-caption">Free Figma plugin <span class="plugin-status">Available now</span></p>
+                    <h2 id="logo-packer-title">Logo Packer</h2>
+                    <p>Assign your logo lockups, choose colorways, and export an organized logo package right from Figma.</p>
+                    <a class="navbar-cta" href="https://www.figma.com/community/plugin/1598455883785398805/logo-packer">View Logo Packer on Figma</a>
+                </div>
+                <img class="plugin-preview" src="/free-tools/logo-packer-preview.webp" width="1440" height="810" loading="lazy" alt="Official Logo Packer preview from Figma Community">
             </article>
             <article id="illustrator-plugin" class="plugin-card" aria-labelledby="illustrator-title">
                 <p class="plugin-caption">Free plugin <span class="plugin-status">Coming soon</span></p>
@@ -103,26 +102,20 @@
     <!-- GO_SITE_FOOTER:START -->
 <footer class="go-site-footer">
     <div class="go-site-footer__inner">
-        <div class="go-site-footer__main">
-            <a class="go-site-footer__brand" href="/" aria-label="Guidelines Online home">
-                <img src="/framerusercontent.com/images/CLSoe4YF8B6FgXmFjLcXJPxNSf0.svg" alt="" width="164" height="42">
-            </a>
-            <nav class="go-site-footer__links" aria-label="Footer resources">
-                <a href="/design-md/docs">DESIGN.md Docs</a>
-                <a href="/mcp/docs">MCP Docs</a>
-                <a href="/free-tools">Free Tools</a>
-                <a href="/blog/">Blog</a>
-            </nav>
-        </div>
-        <div class="go-site-footer__bottom">
-            <p>&copy; 2026 Guidelines Online</p>
-            <nav class="go-site-footer__links" aria-label="Footer legal">
-                <a href="/terms">Terms of Use</a>
-                <a href="/privacy">Privacy Policy</a>
-            </nav>
-            <div class="go-site-footer__preferences" data-go-analytics-slot></div>
-        </div>
+        <a class="go-site-footer__brand" href="/" aria-label="Guidelines Online home">
+            <img src="/framerusercontent.com/images/WBq3XHiwxHBndfcmO3vpZRHf1k.svg" alt="" width="204" height="150">
+        </a>
+        <nav class="go-site-footer__links" aria-label="Footer">
+            <a href="/terms">Terms of Use</a>
+            <a href="/privacy">Privacy Policy</a>
+            <a href="/mcp/docs">MCP Docs</a>
+            <a href="/design-md/docs">DESIGN.md Docs</a>
+            <a href="/free-tools">Free Tools</a>
+            <a href="/blog/">Blog</a>
+        </nav>
+        <p class="go-site-footer__copyright">&copy;2025 Copyright Guidelines.Online</p>
     </div>
+    <div class="go-site-footer__preferences" data-go-analytics-slot></div>
 </footer>
 <!-- GO_SITE_FOOTER:END -->
 </body>

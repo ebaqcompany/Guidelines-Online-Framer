@@ -55,67 +55,23 @@
         }
 
         /* Navbar Container - matching Framer's floating pill navbar */
-        .navbar-wrapper {
-            position: fixed;
-            top: 20px;
-            left: 50%;
-            transform: translateX(-50%);
-            z-index: 1000;
-            width: auto;
-        }
 
-        .navbar {
-            background: white;
-            border: 1px solid rgb(230, 230, 230);
-            border-radius: 99px;
-            padding: 12px 12px 12px 24px;
-            display: flex;
-            align-items: center;
-            gap: 40px;
-        }
 
-        .navbar-logo {
-            display: flex;
-            align-items: center;
-        }
 
-        .navbar-logo img {
-            height: 51px;
-            width: auto;
-        }
 
-        .navbar-links {
-            display: flex;
-            align-items: center;
-            gap: 40px;
-        }
 
-        .navbar-links a {
-            font-size: 20px;
-            color: rgb(30, 30, 30);
-            transition: opacity 0.2s;
-            font-weight: 400;
-        }
 
-        .navbar-links a:hover {
-            opacity: 0.7;
-        }
 
-        .navbar-cta {
-            background: rgb(0, 175, 236);
-            color: white;
-            padding: 15px 30px;
-            border-radius: 99px;
-            font-size: 22px;
-            font-weight: 400;
-            line-height: 30px;
-            transition: opacity 0.2s;
-            white-space: nowrap;
-        }
 
-        .navbar-cta:hover {
-            opacity: 0.9;
-        }
+
+
+
+
+
+
+
+
+
 
         /* Page wrapper to account for fixed navbar */
         .page-content {
@@ -293,27 +249,8 @@
         }
 
         /* Responsive */
-        @media (max-width: 1100px) {
-            .navbar-wrapper {
-                width: calc(100% - 40px);
-                left: 20px;
-                transform: none;
-            }
-
-            .navbar {
-                width: 100%;
-                justify-content: space-between;
-            }
-        }
 
         @media (max-width: 900px) {
-            .navbar-links {
-                display: none;
-            }
-
-            .navbar {
-                padding: 12px 12px 12px 20px;
-            }
 
             .hero {
                 margin: 20px;
