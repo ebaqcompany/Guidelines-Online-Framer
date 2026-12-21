@@ -1,4 +1,4 @@
-// Adds the fourth feature row (MCP connector) and a footer link to the MCP docs.
+// Adds the fourth feature row (MCP connector).
 // The landing page is a static export of a Framer site, so the page markup lives in the
 // Framer bundle. Instead of editing that bundle, this script clones the "Customize your
 // assets" row after the page has loaded and fills it with the MCP copy.
@@ -15,7 +15,6 @@
   var DOCS_URL = "/mcp/docs";
   var DESIGN_DOCS_URL = "/design-md/docs";
   var ROW_ID = "mcp-feature";
-  var FOOTER_ID = "mcp-footer-link";
   var HEADLINE = "Connect through MCP";
   var BODY =
     "Connect an AI tool through MCP to read your guide or make authorized edits. For a builder that only needs your brand rules, share DESIGN.md instead.";
@@ -226,22 +225,8 @@
     io.observe(slot);
   }
 
-  // The footer's Support link (the support email is already in the terms) becomes MCP Docs.
-  // Framer hydration renders the footer again with Support, so this runs on every change.
-  function addFooterLink() {
-    Array.prototype.forEach.call(document.querySelectorAll('a[href^="mailto:"]'), function (a) {
-      if (a.textContent.trim() !== "Support") return;
-      a.textContent = "MCP Docs";
-      a.setAttribute("href", DOCS_URL);
-      a.setAttribute("target", "_blank");
-      a.setAttribute("rel", "noopener");
-      a.id = FOOTER_ID;
-    });
-  }
-
   function run() {
     addRow();
-    addFooterLink();
   }
 
   var queued = false;

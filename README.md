@@ -17,7 +17,7 @@ as they are.
 | `/mcp/docs`, `/design-md/docs` | MCP setup and DESIGN.md export docs, each with its own directory and `index.html` |
 | `/privacy`, `/terms` | `guidelines.online/privacy/index.html`, `guidelines.online/terms/index.html` |
 | `/images/examples/og/*` | showcase thumbnails |
-| `/mcp-feature.js` | adds the fourth feature row (MCP connector) and the footer "MCP Docs" link |
+| `/mcp-feature.js` | adds the fourth feature row (MCP connector) |
 | `/framerusercontent.com/sites/...` | Framer's JavaScript bundle; the home page markup and text live in `shared-lib.*.mjs` |
 | `/framerusercontent.com/images`, `/assets` | images and fonts used by the home page |
 
@@ -44,3 +44,14 @@ A folder needs an `index.html` to get a clean URL (`/privacy`); other pages keep
   show a splash screen.
 - Tablet (810 to 1399 px): `mcp-feature.js` also caps the paragraph in feature cards 1 and 3 at
   559 px so all four cards wrap the same way.
+
+## Shared marketing footer
+
+Edit `site-src/footer.html` and `guidelines.online/js/site-footer.css`. Run
+`python3 scripts/sync-site-footer.py` to copy the canonical footer into the static pages.
+A new page can start with `<!-- GO_SITE_FOOTER -->` outside its main content. Run the
+script against that file or all pages. Blog builds read the exact same template.
+The footer is present in the initial HTML (no fetch or client rendering). The homepage's
+legacy Framer footer stays hidden outside the common landmark, including after hydration.
+Keep each page's analytics script and canonical `data-public-page`; the consent button
+mounts in `data-go-analytics-slot` beneath the resource links.

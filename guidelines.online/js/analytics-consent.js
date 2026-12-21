@@ -90,7 +90,7 @@
     panel.innerHTML = '<p><strong>Optional analytics</strong><br>Help us understand which pages are useful. Google Analytics is off unless you allow it. <a href="/privacy#analytics">Privacy details</a></p><div><button type="button" data-go-choice="no">No thanks</button><button type="button" data-go-choice="yes">Allow analytics</button></div>';
     const accept = panel.querySelector('[data-go-choice="yes"]');
     const decline = panel.querySelector('[data-go-choice="no"]');
-    const inferred = document.querySelector('footer .footer-links') || document.querySelector('footer');
+    const inferred = document.querySelector('[data-go-analytics-slot]') || document.querySelector('footer .footer-links') || document.querySelector('footer');
     if (inferred) {
         inferred.append(preferences);
     } else {

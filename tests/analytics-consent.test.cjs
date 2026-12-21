@@ -7,7 +7,7 @@ const code = readFileSync(join(__dirname, '../guidelines.online/js/analytics-con
 const streamline = 'G-TR8QGWFBLF';
 const disabledKey = 'ga-disable-' + streamline;
 
-function setup({ cookies = {}, hostname = 'www.guidelines.online', path = '/', publicPage = '/', measure, scheme = 'https:' } = {}) {
+function setup({ cookies = {}, hostname = 'www.guidelines.online', path = '/', publicPage = '/', measure, scheme = 'https:', hasFooterSlot = false } = {}) {
     const values = new Map(Object.entries(cookies));
     const writes = [];
     class Element {
@@ -27,6 +27,9 @@ function setup({ cookies = {}, hostname = 'www.guidelines.online', path = '/', p
     const doc = new Element('document');
     doc.head = new Element('head');
     doc.body = new Element('body');
+    const slot = hasFooterSlot ? new Element('div') : null;
+    const legacyFooter = new Element('footer');
+    doc.querySelector = (selector) => selector === '[data-go-analytics-slot]' ? slot : selector === 'footer .footer-links' ? legacyFooter : null;
     doc.referrer = 'https://example.com/path?q=personal@example.com#private';
     doc.currentScript = { dataset: { publicPage, measure } };
     doc.createElement = (tag) => new Element(tag);
@@ -43,7 +46,7 @@ function setup({ cookies = {}, hostname = 'www.guidelines.online', path = '/', p
     win.location = { hostname, pathname:path, protocol:scheme, search:'?email=foo@example.com', hash:'#sensitive' };
     vm.runInNewContext(code, { window:win, document:doc, URL, Date, encodeURIComponent });
     const panel = doc.body.children.find((el) => el.id === 'go-analytics-choice');
-    return { doc, win, values, writes, panel, choose: (v) => panel.querySelector('[data-go-choice="' + v + '"]').fire('click') };
+    return { doc, win, values, writes, panel, slot, legacyFooter, choose: (v) => panel.querySelector('[data-go-choice="' + v + '"]').fire('click') };
 }
 
 test('no permission and explicitly declined: neither loads Google nor queues data', () => {
@@ -100,4 +103,18 @@ test('existing choice applies to all supported pages, not legal pages or private
     assert.equal(setup({ cookies, path:'/oauth/authorize', publicPage:'/' }).doc.head.children.length, 0);
     assert.equal(setup({ cookies, hostname:'preview.vercel.app' }).doc.head.children.length, 0);
     assert.equal(setup({ cookies, scheme:'http:' }).doc.head.children.length, 0);
+});
+
+test('uses the muted shared footer slot before the legacy footer and keeps preferences operable', () => {
+    const { slot, legacyFooter, panel, doc } = setup({ hasFooterSlot:true, cookies:{ go_analytics_consent:'no' } });
+    assert.equal(legacyFooter.children.length, 0);
+    assert.equal(slot.children.length, 1);
+    const button = slot.children[0];
+    assert.equal(button.className, 'go-analytics-preferences');
+    assert.equal(button.attrs['aria-controls'], panel.id);
+    assert.equal(panel.hidden, true);
+    button.fire('click');
+    assert.equal(button.attrs['aria-expanded'], 'true');
+    assert.equal(panel.hidden, false);
+    assert.equal(doc.head.children.length, 0);
 });

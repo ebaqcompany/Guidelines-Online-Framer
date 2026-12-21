@@ -171,15 +171,7 @@ NAV = """    <div class="navbar-wrapper">
         </nav>
     </div>"""
 
-FOOTER = """        <footer class="footer">
-            <a href="/" class="footer-logo"><img src="/framerusercontent.com/images/WBq3XHiwxHBndfcmO3vpZRHf1k.svg" alt="Guidelines Online"></a>
-            <div class="footer-links">
-                <a href="/terms">Terms of Use</a>
-                <a href="/privacy">Privacy Policy</a>
-                <a href="https://www.guidelines.online/mcp/docs">MCP Docs</a>
-            </div>
-            <p class="footer-copyright">&copy;2025 Copyright Guidelines.Online</p>
-        </footer>"""
+FOOTER = open(os.path.join(ROOT, "site-src", "footer.html"), encoding="utf-8").read().strip()
 
 HEAD_COMMON = """    <link href="/framerusercontent.com/images/INI000emkqVqonNDvwgcop2Bpo8.png" rel="icon" media="(prefers-color-scheme: light)">
     <link href="/framerusercontent.com/images/oGOv7nq5cWV1H2aseI86HV5bTrc.png" rel="icon" media="(prefers-color-scheme: dark)">
@@ -255,6 +247,7 @@ def build_post(p, posts):
 {ld_html}
 {POST_CSS}{EXTRA_CSS}
     <link rel="stylesheet" href="/js/analytics-consent.css">
+    <link rel="stylesheet" href="/js/site-footer.css">
     <script defer src="/js/analytics-consent.js" data-public-page="/blog/{slug}"></script>
 </head>
 <body>
@@ -356,6 +349,7 @@ def build_index(order, posts):
     <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 {css}
     <link rel="stylesheet" href="/js/analytics-consent.css">
+    <link rel="stylesheet" href="/js/site-footer.css">
     <script defer src="/js/analytics-consent.js" data-public-page="/blog/"></script>
     <style>.blog-card a {{ color: inherit; display: block; }} .blog-card a:hover {{ text-decoration: none; }} .blog-card-image {{ background: #fff; border-bottom: 1px solid #e6e6e6; }} @media (max-width: 900px) {{ .blog-grid {{ grid-template-columns: 1fr; }} }}</style>
 </head>
