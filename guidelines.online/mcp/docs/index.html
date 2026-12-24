@@ -219,7 +219,7 @@ openclaw mcp doctor guidelines-online --probe</code></pre>
             <p>To check the connection without changing anything, ask: &ldquo;List the Guidelines Online brand guides I can access. Do not change anything.&rdquo;</p>
             </div>
             <h2 id="what-it-can-do">What it can do</h2>
-            <p>The connector has 35 tools. It can read your guides, start a guide from a website, check a website against a guide, preview an import, create and edit guides, manage logos, mockup images and typography, bring back earlier versions, and make ready-to-use files such as email signatures and business cards. The import preview does not save or publish anything. Edits to a live guide appear right away. It only works on guides in your own account. It does not send emails or messages, make payments or change who can access your account or your guides.</p>
+            <p>The connector has 43 tools. It can read your guides, start a guide from a website, check a website against a guide, preview an import, create and edit guides, manage logos, mockup images, typography and your own sections, work on drafts, make a guide private, show its visits, bring back earlier versions, and make ready-to-use files such as email signatures and business cards. The import preview does not save or publish anything. Edits to a live guide appear right away, unless you ask for a draft. It only works on guides in your own account. It does not send emails or messages, make payments or change who can access your account.</p>
             <h3 id="brand-apps">Email signatures, business cards and other ready-made files</h3>
             <p>Every guide can make seven applications from its own logo, colors and fonts. In the editor, open <strong>Applications</strong> to pick a style, add your details and choose which ones visitors of your guide can see and download.</p>
             <ul>
@@ -260,7 +260,7 @@ openclaw mcp doctor guidelines-online --probe</code></pre>
                 <button type="button" class="copy-button" data-copy-target="import-prompt" data-copy-label="Copy import prompt">Copy import prompt</button>
             </div>
             <p>After normal OAuth sign-in, this workflow doesn’t need computer-use permissions. Your MCP client needs write access to publish or upload, and a separate design connection only if it must retrieve source SVGs for you.</p>
-            <h3 id="tools-read">Read and preview (13)</h3>
+            <h3 id="tools-read">Read and preview (15)</h3>
             <p>These read or validate without saving, publishing or changing anything.</p>
             <ul class="tool-list">
                 <li><code>list_brand_guides</code><span>Lists the guides in your account, with each guide&#x27;s link and public page.</span></li>
@@ -276,12 +276,14 @@ openclaw mcp doctor guidelines-online --probe</code></pre>
                 <li><code>list_guide_versions</code><span>Lists the earlier versions of a guide: when each was published, by which app, and which sections changed.</span></li>
                 <li><code>list_brand_apps</code><span>Lists a guide&#x27;s ready-made applications, how each is set up and which files it has.</span></li>
                 <li><code>preview_brand_app</code><span>Shows a picture of one application, also with someone&#x27;s own details.</span></li>
+                <li><code>get_custom_sections</code><span>Lists the sections the owner added to a guide, such as photography, icons or rules, with everything in them.</span></li>
+                <li><code>get_guide_statistics</code><span>Shows how often a published guide was opened: views, visitors, reads by AI apps, sources, countries and devices. Only the guide&#x27;s owner can see this.</span></li>
             </ul>
-            <h3 id="tools-change">Changes your guide or makes files (19)</h3>
-            <p>These publish a new guide or apply changes immediately to an existing live guide. <code>get_brand_app_files</code> only makes files and also works with read-only access.</p>
+            <h3 id="tools-change">Changes your guide or makes files (25)</h3>
+            <p>These publish a new guide or apply changes immediately to an existing live guide. Add <code>draft: true</code> to an editing tool to change the unpublished draft instead. <code>get_brand_app_files</code> only makes files and also works with read-only access.</p>
             <ul class="tool-list">
                 <li><code>publish_guide_import</code><span>Publishes a new guide from the reviewed import after explicit confirmation. Never overwrites an existing guide. <span class="tool-tag">Changes your guide</span></span></li>
-                <li><code>create_brand_guide</code><span>Creates and publishes a new guide with a company name and a free link. <span class="tool-tag">Changes your guide</span></span></li>
+                <li><code>create_brand_guide</code><span>Creates and publishes a new guide with a company name and a free link. It can also start as a draft, or be private from its first moment. <span class="tool-tag">Changes your guide</span></span></li>
                 <li><code>create_guide_from_website</code><span>Creates and publishes a guide with the logos, colors and fonts of a website, after you reviewed them. Takes vector logos only. <span class="tool-tag">Changes your guide</span></span></li>
                 <li><code>update_guide_website</code><span>Sets the brand&#x27;s own website address, printed on business cards and letterheads. <span class="tool-tag">Changes your guide</span></span></li>
                 <li><code>update_brand_colors</code><span>Replaces a guide&#x27;s color palette. Colors left out are removed. <span class="tool-tag">Changes your guide</span></span></li>
@@ -299,6 +301,12 @@ openclaw mcp doctor guidelines-online --probe</code></pre>
                 <li><code>restore_guide_version</code><span>Publishes an earlier version of a guide again. The version it replaces is kept, so this can be undone. <span class="tool-tag">Changes your guide</span></span></li>
                 <li><code>get_brand_app_files</code><span>Makes the files of one application and returns download links that work for one hour: signature HTML, PNG or ZIP images, icons and print PDFs. Send a person&#x27;s details and photo for their own signature, card or badge.</span></li>
                 <li><code>update_brand_app</code><span>Shows or hides an application on the guide, and changes its style, color, paper size and details. <span class="tool-tag">Changes your guide</span></span></li>
+                <li><code>update_custom_section</code><span>Adds a section to a guide, such as photography, icons, illustration, motion or your own rules, or changes one. <span class="tool-tag">Changes your guide</span></span></li>
+                <li><code>upload_section_media</code><span>Adds a picture (PNG, JPEG, WebP or SVG) to a section, or replaces one. <span class="tool-tag">Changes your guide</span></span></li>
+                <li><code>remove_custom_section</code><span>Takes a section off the page. Its content is kept and it can come back. <span class="tool-tag">Changes your guide</span></span></li>
+                <li><code>set_guide_access</code><span>Makes a guide public or private, and sets or removes the password of a private guide. A password can be set but not read back. <span class="tool-tag">Changes your guide</span></span></li>
+                <li><code>publish_guide_draft</code><span>Puts the unpublished draft of a guide live. <span class="tool-tag">Changes your guide</span></span></li>
+                <li><code>discard_guide_draft</code><span>Throws away the unpublished changes of a live guide. The live guide does not change. <span class="tool-tag">Changes your guide</span></span></li>
             </ul>
             <h3 id="tools-delete">Deletes (3)</h3>
             <p>These remove things from your live guide right away.</p>
@@ -310,11 +318,18 @@ openclaw mcp doctor guidelines-online --probe</code></pre>
             <p>On the sign-in page you can allow reading only, and then the tools that change or delete make no changes. You can also manage applications, mockups and typography in the <a href="https://app.guidelines.online/">editor</a>.</p>
             <h3 id="guide-features">Drafts, private guides, versions and your own sections</h3>
             <ul>
-                <li><strong>Drafts.</strong> Drafts are made and published in the editor. Changes from an AI app skip the draft and go live right away.</li>
-                <li><strong>Private guides.</strong> Your AI app can read and edit your private guides after you sign in. The public .md link and /mcp address of a private guide don&rsquo;t work. You make a guide private and set its password in the editor.</li>
+                <li><strong>Drafts.</strong> Ask your AI app to work on a draft, and nothing changes on the live guide until you say so. It sends <code>draft: true</code> with each change, and <code>publish_guide_draft</code> puts the draft live. It is the same draft as in the editor, so you can check it there first. If the live guide changed in the meantime, publishing stops and asks you. Without a draft, changes go live right away.</li>
+                <li><strong>Private guides.</strong> Your AI app can read and edit your private guides after you sign in. It can also make a guide private or public again and set a password with <code>set_guide_access</code>. Nobody can read the password back, including the AI app, so keep it somewhere safe. The public .md link and /mcp address of a private guide don&rsquo;t work.</li>
                 <li><strong>Version history.</strong> Every change keeps the version before it, including changes made by an AI app. Ask for the list with <code>list_guide_versions</code> and bring one back with <code>restore_guide_version</code>.</li>
-                <li><strong>Your own sections.</strong> Sections you add, such as photography or icons, are part of what the AI reads, in the connector and in the .md file. You add and edit them in the editor.</li>
-                <li><strong>Visit statistics.</strong> You see these in the editor. They are not available through the connector.</li>
+                <li><strong>Your own sections.</strong> Sections you add, such as photography or icons, are part of what the AI reads, in the connector and in the .md file. Your AI app can add and change them with <code>update_custom_section</code>, and add pictures with <code>upload_section_media</code>. Videos and Lottie files are added in the editor.</li>
+                <li><strong>Visit statistics.</strong> Ask how often your guide was visited, for up to 365 days, with <code>get_guide_statistics</code>. Only you can see this. The numbers are not in the .md file or the public /mcp address.</li>
+            </ul>
+            <p>Ask, for example:</p>
+            <ul>
+                <li>&ldquo;Try a warmer palette in a draft of our guide. Don&rsquo;t publish it yet.&rdquo;</li>
+                <li>&ldquo;Make this guide private and set a password I will give you.&rdquo;</li>
+                <li>&ldquo;Add a photography section with these three pictures and two don&rsquo;ts.&rdquo;</li>
+                <li>&ldquo;How many people opened our guide this month, and where did they come from?&rdquo;</li>
             </ul>
             <h2 id="public-guides">Public guides without signing in</h2>
             <p>Every published guide is also a read-only MCP server that anyone can add, at its own address followed by /mcp, such as https://guidelines.online/yourbrand/mcp. Visitors can also check a website against the guide and get the files of the applications you switched on, but they can&rsquo;t change anything. Private guides are not available this way.</p>
