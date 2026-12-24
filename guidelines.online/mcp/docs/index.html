@@ -219,12 +219,30 @@ openclaw mcp doctor guidelines-online --probe</code></pre>
             <p>To check the connection without changing anything, ask: &ldquo;List the Guidelines Online brand guides I can access. Do not change anything.&rdquo;</p>
             </div>
             <h2 id="what-it-can-do">What it can do</h2>
-            <p>The connector has 25 tools. It can read your guides, preview an import, create and edit guides, and manage logos, application images and typography. The import preview does not save or publish anything. Edits to a live guide appear right away. It only works on guides in your own account. It does not send emails or messages, make payments or change who can access your account or your guides.</p>
+            <p>The connector has 31 tools. It can read your guides, preview an import, create and edit guides, manage logos, mockup images and typography, bring back earlier versions, and make ready-to-use files such as email signatures and business cards. The import preview does not save or publish anything. Edits to a live guide appear right away. It only works on guides in your own account. It does not send emails or messages, make payments or change who can access your account or your guides.</p>
+            <h3 id="brand-apps">Email signatures, business cards and other ready-made files</h3>
+            <p>Every guide can make seven applications from its own logo, colors and fonts. In the editor, open <strong>Applications</strong> to pick a style, add your details and choose which ones visitors of your guide can see and download.</p>
+            <ul>
+                <li><strong>Email signature</strong>: HTML for Gmail, Outlook and Apple Mail.</li>
+                <li><strong>Social profiles</strong>: covers and profile pictures for LinkedIn, Facebook, Instagram, X, YouTube and TikTok, as PNG files or one ZIP.</li>
+                <li><strong>Favicon</strong>: universal, light mode and dark mode versions.</li>
+                <li><strong>App icon</strong>: PNG files in the sizes phones and web apps use.</li>
+                <li><strong>Business cards, name badge, letterhead and envelope</strong>: print-ready PDFs in US and international sizes.</li>
+            </ul>
+            <p>Your AI app can do the rest. Ask, for example:</p>
+            <ul>
+                <li>&ldquo;Make my email signature and set it up in my Gmail.&rdquo;</li>
+                <li>&ldquo;Use the second business card style and make the PDF for Alexandra Smith, Co-founder.&rdquo;</li>
+                <li>&ldquo;Email my business card PDF to our printer and ask for a quote.&rdquo;</li>
+                <li>&ldquo;Update our LinkedIn and Facebook covers with the images from our guide.&rdquo;</li>
+            </ul>
+            <p>The agent makes the files. Setting up Gmail, sending an email or uploading to a social network also needs an AI app that can use your browser or those services. The person icon in signatures and badges is a placeholder, so the agent asks where it can take your photo from, such as your LinkedIn profile, a link or a file. Photos and other people&rsquo;s details are not saved in the guide.</p>
+            <p>No connector? Give your AI app the guide&rsquo;s .md link, such as https://guidelines.online/yourbrand.md. It links the files of every application you switched on.</p>
             <h3 id="import-a-brand">Import a brand without a ZIP or computer control</h3>
             <ol>
                 <li><strong>Start with the actual logo vectors.</strong> Use a true SVG you made in chat or code, an attached vector file, or an SVG exported from the actual logo layer through Figma or another connected design tool. Outline live type and strokes, flatten masks into filled paths, and remove the background. Match the visible size and canvas bounds across versions of the same lockup. A screenshot, PNG, JPEG or AI-generated raster image isn’t a vector even when wrapped in an SVG. Ask for the original vector if you can’t access it.</li>
                 <li><strong>Review the import first.</strong> Ask the agent to run <code>preview_guide_import</code> and show the logo versions, palette and background colorways. Background colors belong on the guide’s preview cards, not in the transparent logo file. The tool returns structured results and an in-chat PNG swatch preview where the client supports displaying tool images. If no image appears, ask for the colorways and any warnings in text.</li>
-                <li><strong>Confirm before publishing.</strong> Check the name, link, colors and logo versions, then tell the agent to publish with <code>publish_guide_import</code>. It creates a new public guide and never overwrites an existing one. Add approved PNG, JPEG or WebP mockups to Applications, and upload custom webfonts only if you’ve confirmed the license allows public web embedding on your guide.</li>
+                <li><strong>Confirm before publishing.</strong> Check the name, link, colors and logo versions, then tell the agent to publish with <code>publish_guide_import</code>. It creates a new public guide and never overwrites an existing one. Add approved PNG, JPEG or WebP images to Mockups, and upload custom webfonts only if you’ve confirmed the license allows public web embedding on your guide.</li>
                 <li><strong>Offer a logo package without uploading a ZIP.</strong> If you want visitors to download the logos, tell the agent: “Enable Download logo package on this guide.” It calls <code>update_logo_display</code> with <code>showDownloadPackage: true</code>. Existing uploaded ZIPs are kept; otherwise the download is built from visible vector logos.</li>
             </ol>
             <p id="import-prompt">Start with the real SVG logo layers, not the presentation frames. Check that each logo is transparent and that matching colorways have the same visible size. Preview my palette and logo colorways in Guidelines Online. Show me any issues and wait for my approval before publishing.</p>
@@ -232,7 +250,7 @@ openclaw mcp doctor guidelines-online --probe</code></pre>
                 <button type="button" class="copy-button" data-copy-target="import-prompt" data-copy-label="Copy import prompt">Copy import prompt</button>
             </div>
             <p>After normal OAuth sign-in, this workflow doesn’t need computer-use permissions. Your MCP client needs write access to publish or upload, and a separate design connection only if it must retrieve source SVGs for you.</p>
-            <h3 id="tools-read">Read and preview (8)</h3>
+            <h3 id="tools-read">Read and preview (11)</h3>
             <p>These read or validate without saving, publishing or changing anything.</p>
             <ul class="tool-list">
                 <li><code>list_brand_guides</code><span>Lists the guides in your account, with each guide&#x27;s link and public page.</span></li>
@@ -243,9 +261,12 @@ openclaw mcp doctor guidelines-online --probe</code></pre>
                 <li><code>check_colors</code><span>Checks colors against the brand palette (CIEDE2000).</span></li>
                 <li><code>check_guide_link</code><span>Checks whether a link is free for a new guide, with free alternatives if it is taken.</span></li>
                 <li><code>preview_guide_import</code><span>Validates transparent SVGs, compares artwork bounds across each lockup, and previews the palette and colorways. Returns a structured review and, when available, a PNG swatch preview. Saves nothing.</span></li>
+                <li><code>list_guide_versions</code><span>Lists the earlier versions of a guide: when each was published, by which app, and which sections changed.</span></li>
+                <li><code>list_brand_apps</code><span>Lists a guide&#x27;s ready-made applications, how each is set up and which files it has.</span></li>
+                <li><code>preview_brand_app</code><span>Shows a picture of one application, also with someone&#x27;s own details.</span></li>
             </ul>
-            <h3 id="tools-change">Changes your guide (14)</h3>
-            <p>These publish a new guide or apply changes immediately to an existing live guide.</p>
+            <h3 id="tools-change">Changes your guide or makes files (17)</h3>
+            <p>These publish a new guide or apply changes immediately to an existing live guide. <code>get_brand_app_files</code> only makes files and also works with read-only access.</p>
             <ul class="tool-list">
                 <li><code>publish_guide_import</code><span>Publishes a new guide from the reviewed import after explicit confirmation. Never overwrites an existing guide. <span class="tool-tag">Changes your guide</span></span></li>
                 <li><code>create_brand_guide</code><span>Creates and publishes a new guide with a company name and a free link. <span class="tool-tag">Changes your guide</span></span></li>
@@ -255,12 +276,15 @@ openclaw mcp doctor guidelines-online --probe</code></pre>
                 <li><code>rename_brand_guide</code><span>Changes a guide&#x27;s company name. The link stays the same. <span class="tool-tag">Changes your guide</span></span></li>
                 <li><code>change_guide_link</code><span>Moves a guide to a new free link. The old link stops working. <span class="tool-tag">Changes your guide</span></span></li>
                 <li><code>upload_logo</code><span>Uploads a vector logo (SVG, or EPS, AI or PDF converted to SVG), or replaces the file already there. PNG and JPEG are refused. <span class="tool-tag">Changes your guide</span></span></li>
-                <li><code>upload_application_image</code><span>Uploads a selected PNG, JPEG or WebP preview to Applications, not Logos. Use 16:9 where possible. An optional public HTTPS link and label appear below the image. Include a link only when the owner approved public access. <span class="tool-tag">Changes your guide</span></span></li>
-                <li><code>update_application_link</code><span>Adds, changes or removes an approved public Figma, Dropbox or other source link below an existing Applications card without replacing its image. <span class="tool-tag">Changes your guide</span></span></li>
+                <li><code>upload_application_image</code><span>Uploads a selected PNG, JPEG or WebP preview to the Mockups section, not Logos. Use 16:9 where possible. An optional public HTTPS link and label appear below the image. Include a link only when the owner approved public access. <span class="tool-tag">Changes your guide</span></span></li>
+                <li><code>update_application_link</code><span>Adds, changes or removes an approved public Figma, Dropbox or other source link below an existing mockup without replacing its image. <span class="tool-tag">Changes your guide</span></span></li>
                 <li><code>upload_audience_portrait</code><span>Uploads an approved square headshot to one Target Audience card. Use a portrait the owner supplies, or generate a clearly fictional sample when the owner requests it. Does not rewrite the persona. <span class="tool-tag">Changes your guide</span></span></li>
                 <li><code>upload_licensed_webfont</code><span>Uploads a WOFF2 font after you explicitly confirm that its license permits public web embedding on this guide. <span class="tool-tag">Changes your guide</span></span></li>
                 <li><code>create_logo_colorway</code><span>Makes a color version of the logo, such as white, black or the logo on a brand color. <span class="tool-tag">Changes your guide</span></span></li>
                 <li><code>update_logo_display</code><span>Changes logo names, order, backgrounds, size, spacing and visibility. Also enables or hides the public logo package download. <span class="tool-tag">Changes your guide</span></span></li>
+                <li><code>restore_guide_version</code><span>Publishes an earlier version of a guide again. The version it replaces is kept, so this can be undone. <span class="tool-tag">Changes your guide</span></span></li>
+                <li><code>get_brand_app_files</code><span>Makes the files of one application and returns download links that work for one hour: signature HTML, PNG or ZIP images, icons and print PDFs. Send a person&#x27;s details and photo for their own signature, card or badge.</span></li>
+                <li><code>update_brand_app</code><span>Shows or hides an application on the guide, and changes its style, color, paper size and details. <span class="tool-tag">Changes your guide</span></span></li>
             </ul>
             <h3 id="tools-delete">Deletes (3)</h3>
             <p>These remove things from your live guide right away.</p>
@@ -269,9 +293,17 @@ openclaw mcp doctor guidelines-online --probe</code></pre>
                 <li><code>delete_logo_colorway</code><span>Deletes a color version from every logo in a guide. <span class="tool-tag tool-tag-delete">Deletes</span></span></li>
                 <li><code>delete_brand_guide</code><span>Deletes a guide and its public page. Cannot be undone. <span class="tool-tag tool-tag-delete">Deletes</span></span></li>
             </ul>
-            <p>On the sign-in page you can allow reading only, and then the tools that change or delete make no changes. You can also manage application images and typography in the <a href="https://app.guidelines.online/">editor</a>.</p>
+            <p>On the sign-in page you can allow reading only, and then the tools that change or delete make no changes. You can also manage applications, mockups and typography in the <a href="https://app.guidelines.online/">editor</a>.</p>
+            <h3 id="guide-features">Drafts, private guides, versions and your own sections</h3>
+            <ul>
+                <li><strong>Drafts.</strong> Drafts are made and published in the editor. Changes from an AI app skip the draft and go live right away.</li>
+                <li><strong>Private guides.</strong> Your AI app can read and edit your private guides after you sign in. The public .md link and /mcp address of a private guide don&rsquo;t work. You make a guide private and set its password in the editor.</li>
+                <li><strong>Version history.</strong> Every change keeps the version before it, including changes made by an AI app. Ask for the list with <code>list_guide_versions</code> and bring one back with <code>restore_guide_version</code>.</li>
+                <li><strong>Your own sections.</strong> Sections you add, such as photography or icons, are part of what the AI reads, in the connector and in the .md file. You add and edit them in the editor.</li>
+                <li><strong>Visit statistics.</strong> You see these in the editor. They are not available through the connector.</li>
+            </ul>
             <h2 id="public-guides">Public guides without signing in</h2>
-            <p>Every published guide is also a read-only MCP server that anyone can add, at its own address followed by /mcp, such as https://guidelines.online/yourbrand/mcp.</p>
+            <p>Every published guide is also a read-only MCP server that anyone can add, at its own address followed by /mcp, such as https://guidelines.online/yourbrand/mcp. Visitors can also get the files of the applications you switched on, but they can&rsquo;t change anything. Private guides are not available this way.</p>
             <h2 id="support">Support</h2>
             <p>Questions or problems: <a href="mailto:ebaqcompany@gmail.com">ebaqcompany@gmail.com</a></p>
             <h2 id="privacy">Privacy</h2>
