@@ -219,7 +219,7 @@ openclaw mcp doctor guidelines-online --probe</code></pre>
             <p>To check the connection without changing anything, ask: &ldquo;List the Guidelines Online brand guides I can access. Do not change anything.&rdquo;</p>
             </div>
             <h2 id="what-it-can-do">What it can do</h2>
-            <p>The connector has 39 tools. It can read your guides, preview an import, create and edit guides, manage logos, mockup images, typography and your own sections, work on drafts, make a guide private, show its visits, bring back earlier versions, and make ready-to-use files such as email signatures and business cards. The import preview does not save or publish anything. Edits to a live guide appear right away, unless you ask for a draft. It only works on guides in your own account. It does not send emails or messages, make payments or change who can access your account.</p>
+            <p>The connector has 43 tools. It can read your guides, start a guide from a website, check a website against a guide, preview an import, create and edit guides, manage logos, mockup images, typography and your own sections, work on drafts, make a guide private, show its visits, bring back earlier versions, and make ready-to-use files such as email signatures and business cards. The import preview does not save or publish anything. Edits to a live guide appear right away, unless you ask for a draft. It only works on guides in your own account. It does not send emails or messages, make payments or change who can access your account.</p>
             <h3 id="brand-apps">Email signatures, business cards and other ready-made files</h3>
             <p>Every guide can make seven applications from its own logo, colors and fonts. In the editor, open <strong>Applications</strong> to pick a style, add your details and choose which ones visitors of your guide can see and download.</p>
             <ul>
@@ -238,6 +238,16 @@ openclaw mcp doctor guidelines-online --probe</code></pre>
             </ul>
             <p>The agent makes the files. Setting up Gmail, sending an email or uploading to a social network also needs an AI app that can use your browser or those services. The person icon in signatures and badges is a placeholder, so the agent asks where it can take your photo from, such as your LinkedIn profile, a link or a file. Photos and other people&rsquo;s details are not saved in the guide.</p>
             <p>No connector? Give your AI app the guide&rsquo;s .md link, such as https://guidelines.online/yourbrand.md. It links the files of every application you switched on.</p>
+            <h3 id="websites">Start from a website, or check one</h3>
+            <p>Does the brand already have a website? Give your AI app its address. It finds the logos, colors and fonts the site uses, shows them to you, and makes a guide from the ones you pick. It also works the other way: it compares a website with your guide and lists what to change.</p>
+            <ul>
+                <li>&ldquo;Pull the logos, colors and fonts from company.com and start a style guide.&rdquo;</li>
+                <li>&ldquo;Check our website against our guide. What is off brand?&rdquo;</li>
+                <li>&ldquo;Apply our new colors and fonts to this website, and use the inverted logo in the footer.&rdquo;</li>
+            </ul>
+            <p>The check gives the right brand color for each wrong one, the code that loads your fonts, and a link to the logo version made for each background. It does not change the website. To apply the changes, use an AI app that can edit your site&rsquo;s code.</p>
+            <p>In the editor, open <strong>Logos</strong> and enter the address under the ZIP upload, or drop single SVG and PNG files there. You review everything before it goes into your guide. Set the brand&rsquo;s own website under <strong>Overview</strong>: it is printed on business cards and letterheads, and included in the guide&rsquo;s .md file.</p>
+            <p>One page is read, from its HTML and CSS. Some websites build their page in the browser or keep automatic readers out. Then little or nothing is found, and the answer says so.</p>
             <h3 id="import-a-brand">Import a brand without a ZIP or computer control</h3>
             <ol>
                 <li><strong>Start with the actual logo vectors.</strong> Use a true SVG you made in chat or code, an attached vector file, or an SVG exported from the actual logo layer through Figma or another connected design tool. Outline live type and strokes, flatten masks into filled paths, and remove the background. Match the visible size and canvas bounds across versions of the same lockup. A screenshot, PNG, JPEG or AI-generated raster image isn’t a vector even when wrapped in an SVG. Ask for the original vector if you can’t access it.</li>
@@ -250,7 +260,7 @@ openclaw mcp doctor guidelines-online --probe</code></pre>
                 <button type="button" class="copy-button" data-copy-target="import-prompt" data-copy-label="Copy import prompt">Copy import prompt</button>
             </div>
             <p>After normal OAuth sign-in, this workflow doesn’t need computer-use permissions. Your MCP client needs write access to publish or upload, and a separate design connection only if it must retrieve source SVGs for you.</p>
-            <h3 id="tools-read">Read and preview (13)</h3>
+            <h3 id="tools-read">Read and preview (15)</h3>
             <p>These read or validate without saving, publishing or changing anything.</p>
             <ul class="tool-list">
                 <li><code>list_brand_guides</code><span>Lists the guides in your account, with each guide&#x27;s link and public page.</span></li>
@@ -259,6 +269,8 @@ openclaw mcp doctor guidelines-online --probe</code></pre>
                 <li><code>get_logo</code><span>Picks the approved logo version for a background color, with a download link.</span></li>
                 <li><code>get_logo_section</code><span>Shows a guide&#x27;s logo section: each logo, its color versions and how they are shown, with suggestions for what is missing.</span></li>
                 <li><code>check_colors</code><span>Checks colors against the brand palette (CIEDE2000).</span></li>
+                <li><code>read_website</code><span>Finds the logos, colors and fonts of an existing website for you to review. Saves nothing.</span></li>
+                <li><code>check_website</code><span>Compares a website with a guide: the colors, fonts and logo versions that differ, and what to use instead. Also on the public address of a guide.</span></li>
                 <li><code>check_guide_link</code><span>Checks whether a link is free for a new guide, with free alternatives if it is taken.</span></li>
                 <li><code>preview_guide_import</code><span>Validates transparent SVGs, compares artwork bounds across each lockup, and previews the palette and colorways. Returns a structured review and, when available, a PNG swatch preview. Saves nothing.</span></li>
                 <li><code>list_guide_versions</code><span>Lists the earlier versions of a guide: when each was published, by which app, and which sections changed.</span></li>
@@ -267,11 +279,13 @@ openclaw mcp doctor guidelines-online --probe</code></pre>
                 <li><code>get_custom_sections</code><span>Lists the sections the owner added to a guide, such as photography, icons or rules, with everything in them.</span></li>
                 <li><code>get_guide_statistics</code><span>Shows how often a published guide was opened: views, visitors, reads by AI apps, sources, countries and devices. Only the guide&#x27;s owner can see this.</span></li>
             </ul>
-            <h3 id="tools-change">Changes your guide or makes files (23)</h3>
+            <h3 id="tools-change">Changes your guide or makes files (25)</h3>
             <p>These publish a new guide or apply changes immediately to an existing live guide. Add <code>draft: true</code> to an editing tool to change the unpublished draft instead. <code>get_brand_app_files</code> only makes files and also works with read-only access.</p>
             <ul class="tool-list">
                 <li><code>publish_guide_import</code><span>Publishes a new guide from the reviewed import after explicit confirmation. Never overwrites an existing guide. <span class="tool-tag">Changes your guide</span></span></li>
                 <li><code>create_brand_guide</code><span>Creates and publishes a new guide with a company name and a free link. It can also start as a draft, or be private from its first moment. <span class="tool-tag">Changes your guide</span></span></li>
+                <li><code>create_guide_from_website</code><span>Creates and publishes a guide with the logos, colors and fonts of a website, after you reviewed them. Takes vector logos only. <span class="tool-tag">Changes your guide</span></span></li>
+                <li><code>update_guide_website</code><span>Sets the brand&#x27;s own website address, printed on business cards and letterheads. <span class="tool-tag">Changes your guide</span></span></li>
                 <li><code>update_brand_colors</code><span>Replaces a guide&#x27;s color palette. Colors left out are removed. <span class="tool-tag">Changes your guide</span></span></li>
                 <li><code>update_typography</code><span>Sets a guide&#x27;s typefaces. Typefaces left out are removed. <span class="tool-tag">Changes your guide</span></span></li>
                 <li><code>update_brand_strategy</code><span>Sets the brand strategy blocks: purpose, vision, mission, positioning, tagline, slogans, values, target audiences, value proposition, key messages, archetypes, personality and tone of voice, and their order on the page. Supports statement emphasis and italics, and one to four columns for Values, Messaging and Campaign Slogans. <span class="tool-tag">Changes your guide</span></span></li>
@@ -318,7 +332,7 @@ openclaw mcp doctor guidelines-online --probe</code></pre>
                 <li>&ldquo;How many people opened our guide this month, and where did they come from?&rdquo;</li>
             </ul>
             <h2 id="public-guides">Public guides without signing in</h2>
-            <p>Every published guide is also a read-only MCP server that anyone can add, at its own address followed by /mcp, such as https://guidelines.online/yourbrand/mcp. Visitors can also get the files of the applications you switched on, but they can&rsquo;t change anything. Private guides are not available this way.</p>
+            <p>Every published guide is also a read-only MCP server that anyone can add, at its own address followed by /mcp, such as https://guidelines.online/yourbrand/mcp. Visitors can also check a website against the guide and get the files of the applications you switched on, but they can&rsquo;t change anything. Private guides are not available this way.</p>
             <h2 id="support">Support</h2>
             <p>Questions or problems: <a href="mailto:ebaqcompany@gmail.com">ebaqcompany@gmail.com</a></p>
             <h2 id="privacy">Privacy</h2>
