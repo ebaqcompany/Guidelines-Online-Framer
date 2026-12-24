@@ -25,5 +25,5 @@ Read the selected guide before creating anything. Use its exact colors, logo var
 
 - With account write access, MCP can create and edit guides you own, including palettes, typography, strategy sections, and vector logos. Authorized changes affect live guides immediately. Confirm destructive changes before executing them.
 - Strategy sections include positioning, audience, value proposition, key messages, archetypes and tone of voice. Sections can be reordered.
-- MCP logo uploads use SVG, or EPS, AI or PDF converted to SVG. PNG and JPEG are not accepted by the MCP logo upload tool. Upload applications and custom font files in the editor.
+- MCP logo uploads use SVG, or EPS, AI or PDF converted to SVG. PNG and JPEG are not accepted by the MCP logo upload tool. Finished mockup images and licensed web fonts have their own upload tools. Email signatures, social images, icons, business cards, name badges and letterheads are made from the guide: use list_brand_apps and get_brand_app_files.
 - A DESIGN.md file is a snapshot, not a live connection. Use MCP for current guide data and authorized edits.
