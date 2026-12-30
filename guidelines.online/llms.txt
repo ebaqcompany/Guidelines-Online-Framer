@@ -7,7 +7,7 @@
 - [Website](https://www.guidelines.online/)
 - [Guide editor](https://app.guidelines.online/)
 - [DESIGN.md export and AI builder setup](https://www.guidelines.online/design-md/docs)
-- [MCP setup and tool reference (all 43 tools)](https://www.guidelines.online/mcp/docs)
+- [MCP setup and tool reference (43 standard account tools)](https://www.guidelines.online/mcp/docs)
 - [Public plugin package and on-brand skill](https://github.com/ebaqcompany/guidelines-online-plugin)
 - [Official MCP Registry entry](https://registry.modelcontextprotocol.io/v0.1/servers?search=online.guidelines%2Fguidelines-online)
 - [Published guides sitemap](https://guidelines.online/sitemap.xml)
@@ -23,7 +23,9 @@ Read the selected guide before creating anything. Use its exact colors, logo var
 
 ## Editing and files
 
-- With account write access, MCP can create and edit guides you own, including palettes, typography, strategy sections, and vector logos. Authorized changes affect live guides immediately, unless the tool is called with draft: true; publish_guide_draft then puts the draft live. Confirm destructive changes before executing them.
+- The embedded editor is a limited preview, validated with fictional data in an isolated ChatGPT connection and not enabled on the standard public connector. When the host offers open_brand_editor, open the intended guide once, apply requested supported edits with draft: true, then invite review. Saved changes sync to the same editor; do not reopen after every edit. Manual edits use Save draft; Publish stays explicit. Hosts without this tool use the standard MCP tools and the full web editor. When enabled, the preview adds five definitions to the existing 43; four are app-only.
+
+- With account write access, MCP can create and edit guides you own, including palettes, typography, strategy sections, and vector logos. Outside the interactive editor, authorized changes affect live guides immediately unless a supported tool is called with draft: true; publish_guide_draft then puts the draft live. Confirm destructive changes before executing them.
 - Owners can make a guide public or private and set a password with set_guide_access. The password cannot be read back. The public page, .md file and /mcp address of a private guide are closed to everyone else.
 - Owners can add their own sections, such as photography, icons or motion, with update_custom_section and upload_section_media. They are part of DESIGN.md.
 - get_guide_statistics gives the owner the visits of a guide. Statistics are not in DESIGN.md or the public MCP.
